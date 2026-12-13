@@ -69,3 +69,24 @@ During implementation, the team will record:
 - Changes to the original project scope.
 
 **Note:** Decisions marked as planned will be updated when they are implemented or changed. This document will reflect actual development rather than assumed results.
+
+
+## Decision 8: Backend Retrieval Baseline
+
+**Decision:** Start the API with a transparent lexical retrieval baseline and a strict source-grounded response contract before adding embedding-based semantic retrieval.
+
+**Reason:** This makes the first backend milestone easy to inspect and test without requiring paid model credentials. It provides a measurable baseline for later comparison with multilingual embeddings and an LLM-backed RAG pipeline.
+
+**Trade-off:** Lexical overlap is not semantic retrieval. It can miss paraphrases, morphology, and cross-language matches. It must not be presented as the final semantic RAG implementation.
+
+**Status:** Implemented on the `ai-implementation` branch; automated tests added. CI status must be verified separately.
+
+## Decision 9: Conservative Response Generation
+
+**Decision:** Until a model provider and prompt/evaluation safeguards are configured, return retrieved source excerpts with metadata rather than generating synthetic legal explanations.
+
+**Reason:** In a safety/legal information context, an extractive response is easier to audit and reduces unsupported claims.
+
+**Trade-off:** Responses are less conversational and require a curated knowledge base. The MVP still needs a later evaluated synthesis layer if the final scope requires natural-language RAG answers.
+
+**Status:** Implemented as an initial prototype behavior.
