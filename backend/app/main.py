@@ -26,11 +26,15 @@ def ingest(payload: IngestRequest):
 
 @app.get("/api/v1/sources")
 def sources():
-    unique = {}
-    for chunk, _ in knowledge_base.search(" ", "ru", 10_000):
-        unique[chunk.document.id] = chunk.document
-    # Search-independent source list is exposed by a dedicated method in next iteration.
-    return {"count": knowledge_base.document_count, "note": "Use chat citations to inspect retrieved sources."}
+    return {
+        "count": knowledge_base.document_count,
+        "items": [
+            {"id": doc.id, "title": doc.title, "publisher": doc.publisher,
+             "language": doc.language, "url": str(doc.url), "checked_at": doc.checked_at,
+             "source_type": doc.source_type}
+            for doc in knowledge_base.list_documents()
+        ],
+    }
 
 @app.post("/api/v1/agent/search")
 def agent_search(payload: ChatRequest):
