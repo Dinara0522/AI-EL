@@ -109,4 +109,4 @@ def test_reingestion_replaces_document_instead_of_duplicating():
     assert knowledge.document_count == 1
     assert len(knowledge._chunks) == 1
     assert knowledge.search("қолдау қызметтері", "kk")
-    assert not knowledge.search("бірінші құжат", "kk")
+    assert not knowledge.search("бірінші", "kk")
