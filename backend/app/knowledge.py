@@ -28,6 +28,10 @@ class KnowledgeBase:
     def document_count(self) -> int:
         return len({c.document.id for c in self._chunks})
 
+    def list_documents(self) -> list[SourceDocument]:
+        unique = {c.document.id: c.document for c in self._chunks}
+        return sorted(unique.values(), key=lambda doc: doc.title.casefold())
+
     def clear(self) -> None:
         self._chunks.clear()
 
