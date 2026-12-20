@@ -1,120 +1,57 @@
-# AGENTS.md - AI-EL
+# AGENTS.md — AI-EL
 
-## 1. Project Context
+## Project context
 
-You are an AI coding agent working on AI-EL (AI-Powered Women's Safety & Emergency Support Platform), a five-week student project focused on women's safety and access to support resources in Kazakhstan.
+AI-EL is a bilingual (Kazakh/Russian) academic mobile prototype for selected women's safety and support information in Kazakhstan. The current stack and verified scope are described in the root `README.md`, `PLAN.md`, and `DECISIONS.md`.
 
-The application is planned as a bilingual mobile platform supporting Kazakh and Russian.
+## Source of truth
 
-Your role is to assist the development team with planning, implementation, testing, debugging, and documentation.
+- Treat the implementation on the active task branch as the source of truth.
+- Read relevant implementation and tests before editing documentation.
+- Distinguish implemented behavior, team-reported manual verification, automated test results, and planned work.
+- Never claim a feature works unless the repository contains implementation and the team has test evidence.
+- Keep Stage 4 and Stage 5 datasets and metrics separate.
+- Never present automatic checks as human factual-accuracy scores.
 
-## 2. Main Development Principles
+## Current technology summary
 
-- Read the existing repository structure and documentation before making changes.
-- Follow the requirements described in `PLAN.md` and `docs/PROPOSAL.md`.
-- Do not introduce features outside the agreed project scope without discussing them with the team.
-- Prefer simple, modular, maintainable solutions.
-- Explain important technical decisions before implementing complex changes.
-- Do not overwrite existing work without checking its purpose.
-- Keep documentation consistent with the actual implementation.
-- Never claim that a feature works unless it has been implemented and tested.
+- Mobile: Flutter / Dart.
+- Backend: Python / FastAPI.
+- Knowledge persistence: SQLite.
+- Retrieval: lexical baseline plus optional local multilingual E5 semantic retrieval.
+- Agent model: local Qwen3 0.6B through a local OpenAI-compatible server.
+- Agent search: constrained search of approved curated records.
+- Source base: selected public GOV.KZ and Adilet summaries.
 
-## 3. Planned Technology Stack
+Do not describe PostgreSQL, pgvector, OCR, hosted LLM APIs, or production emergency dispatch as implemented unless a later verified change adds them.
 
-The current planned stack is:
+## Safety and privacy rules
 
-- Mobile application: Flutter and Dart.
-- Backend: Python and FastAPI.
-- Database: PostgreSQL.
-- Vector search: pgvector.
-- AI integration: LLM API and embeddings.
-- Document processing: OCR.
-- Version control: Git and GitHub.
+- Do not commit API keys, tokens, passwords, .env files, local model binaries, private data, or real survivor data.
+- Use synthetic test cases and public information only.
+- Do not claim that the app sends emergency calls or messages.
+- Distinguish local SOS information/confirmation UI from any delivered communication.
+- Keep limitations of phrase-based urgent detection explicit.
+- Recheck legal source validity before giving current legal claims.
 
-These are planned technologies, not necessarily implemented components. Confirm the selected tools and dependencies with the team before introducing them.
+## Development workflow
 
-## 4. AI Development Requirements
+1. Inspect relevant files and repository history.
+2. Identify exactly which files will be changed.
+3. Make focused changes only.
+4. Run relevant tests when code is changed.
+5. Report test results with commands and environment; do not infer results from documentation alone.
+6. Update related documentation when implementation or evaluation changes.
+7. Preserve other team members' work and commit history.
 
-The AI functionality must provide substantive value beyond a basic chatbot.
+## Documentation requirements
 
-Prioritize:
+Keep these files consistent with actual implementation:
+- `README.md`: overview, setup, tests, limitations.
+- `PLAN.md`: actual scope and responsibilities.
+- `DECISIONS.md`: architecture decisions and trade-offs.
+- `evaluation/`: datasets, protocols, raw results, rubric.
+- `agent-logs/`: selected sanitized agent work logs.
+- `REFLECTION.md`: final reflection on agent-assisted development, including mistakes, verification, and student review.
 
-1. Retrieval-Augmented Generation (RAG) using a curated knowledge base.
-2. Answers grounded in official Kazakhstan information sources.
-3. Source references in generated answers.
-4. Agent tool usage for relevant information retrieval tasks.
-5. Structured outputs where appropriate.
-6. Evaluation using a fixed test dataset and documented criteria.
-
-The assistant must not invent legal articles, emergency contacts, or support resources.
-
-If reliable information is unavailable, clearly communicate the limitation.
-
-## 5. Safety and Privacy Requirements
-
-AI-EL is intended for a sensitive safety-related context.
-
-- Never expose API keys, passwords, tokens, or private configuration values.
-- Use environment variables for secrets.
-- Do not commit `.env` files or personal information.
-- Do not use real users' sensitive personal data in tests.
-- Request explicit user permission before accessing or sharing location, documents, camera, or microphone data.
-- Do not claim that an SOS message has reached emergency services unless this is verified through an actual supported integration.
-- Clearly distinguish notifications sent to trusted contacts from official emergency dispatch.
-- Avoid storing unnecessary sensitive information.
-
-## 6. Coding Workflow
-
-For each assigned task:
-
-1. Inspect the relevant files and understand the existing implementation.
-2. Describe the proposed approach and files that will be changed.
-3. Implement the smallest complete solution.
-4. Run relevant tests and checks.
-5. Fix errors introduced by the changes.
-6. Summarize the implementation and any limitations.
-7. Update documentation when necessary.
-
-Do not generate large amounts of unrelated code in a single task.
-
-## 7. Testing and Evaluation
-
-- Write tests for important functionality.
-- Test normal cases, invalid inputs, and error conditions.
-- Test AI responses against the prepared evaluation dataset.
-- Verify that generated answers are supported by retrieved sources.
-- Record evaluation results honestly.
-- Never fabricate test results or performance metrics.
-
-## 8. Git and Repository Rules
-
-- Use clear and descriptive commit messages.
-- Do not delete or rewrite another team member's work without agreement.
-- Keep changes focused on the assigned task.
-- Do not commit generated secrets, private data, or unnecessary files.
-- Preserve meaningful Git history from both team members.
-
-## 9. Communication and Accountability
-
-The coding agent must:
-
-- Explain non-trivial code and architectural decisions.
-- Identify assumptions and uncertainties.
-- Report failed tests and unresolved issues.
-- Highlight security or privacy risks.
-- Never silently make important product decisions.
-- Help team members understand the code they are responsible for.
-
-The students remain responsible for every implementation, decision, and final submission.
-
-## 10. Documentation
-
-Keep the following project documents updated:
-
-- `README.md` — project overview and setup instructions.
-- `PLAN.md` — development plan.
-- `DECISIONS.md` — important decisions and lessons from agent use.
-- `agent-logs/` — selected agent session transcripts.
-- `REFLECTION.md` — final reflection on the agentic development process.
-
-Follow these instructions throughout the development of AI-EL.
+The students remain responsible for understanding and reviewing all project changes.
