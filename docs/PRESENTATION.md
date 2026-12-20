@@ -3,9 +3,9 @@
 **Course:** CSS4007 Artificial Intelligence  
 **Project:** AI-Powered Women's Safety and Information Platform  
 **Team:** Dinara Bergen and Symbat Toregaliyeva  
-**Status:** Presentation draft for team review
+**Status:** Updated slide content for final slide design
 
-> This deck is a slide-by-slide content plan. Add final mobile screenshots only after the team verifies the integrated application. Human evaluation is still pending.
+> The root README records final mobile integration and selected test checks. Use screenshots captured from the exact build used in the live demonstration. Human evaluation is still pending.
 
 ---
 
@@ -13,95 +13,85 @@
 
 **AI-Powered Women's Safety and Information Platform**
 
-- Bilingual information assistant for Kazakhstan
+- Bilingual mobile application for Kazakhstan
 - Kazakh and Russian
-- Source-grounded answers with a safe refusal option
+- AI information assistant with source references
 
-**Presented by:** Dinara Bergen and Symbat Toregaliyeva  
-**Course:** CSS4007 Artificial Intelligence
+**Dinara Bergen and Symbat Toregaliyeva**  
+CSS4007 Artificial Intelligence
 
-*Speaker note:* Hello. Today we are presenting AI-EL, our academic prototype for helping users find selected safety and support information in Kazakh and Russian.
-
----
+*Speaker note:* Hello. We are presenting AI-EL, a bilingual mobile prototype that helps users search selected safety and support information in Kazakh and Russian.
 
 ## Slide 2. Problem and motivation
 
-- Important safety and support information can be difficult to find quickly.
-- Users may prefer to search in Kazakh or Russian.
-- An AI answer without a reliable source can be misleading, especially for sensitive topics.
+- Important safety and support information is spread across public sources.
+- Users may need information in Kazakh or Russian.
+- Unsupported AI answers can be misleading in sensitive situations.
 
-**Our focus:** make selected public information easier to find and show where each answer comes from.
+**Our goal:** make selected public information easier to search and show the source behind an answer.
 
-*Speaker note:* We focused on information access. We did not try to replace emergency services, lawyers, or professional support workers.
+*Speaker note:* We focus on access to information. The application does not replace emergency services or professional legal support.
 
----
+## Slide 3. What we built
 
-## Slide 3. Project goal and scope
+- Flutter mobile application.
+- FastAPI backend.
+- Bilingual AI chat.
+- Curated public information from GOV.KZ and Adilet.
+- Source references and evidence-based refusal.
+- SOS and trusted-contact interface flows.
 
-**Goal:** build a bilingual mobile prototype connected to an AI assistant that searches a curated collection of public information.
+**Scope boundary:** the application does not automatically call emergency services or send emergency messages.
 
-The prototype is designed to:
-- answer questions covered by the knowledge base;
-- provide source references;
-- handle Kazakh and Russian questions;
-- refuse when the available evidence is not enough;
-- show emergency information for detected urgent phrases.
+*Speaker note:* Our application combines mobile safety-related flows with a retrieval-based AI assistant. We describe only the functions included in the current repository and verified by the team.
 
-**Out of scope:** automatic emergency calls, automatic messages, and professional legal advice.
+## Slide 4. Architecture
 
-*Speaker note:* The system is informational. It does not contact emergency services on the user's behalf.
-
----
-
-## Slide 4. System architecture
-
-| Part | Responsibility |
+| Component | Purpose |
 |---|---|
-| Flutter application | Mobile user interface |
-| FastAPI backend | Request handling and AI/retrieval coordination |
-| Curated knowledge base | Selected public information summaries and source metadata |
-| Multilingual E5 | Semantic retrieval |
-| Qwen3 0.6B | Local language model used in the agent workflow |
-| Search tool and safety checks | Evidence retrieval, citation checks, and refusal rules |
+| Flutter | Mobile interface |
+| FastAPI | Backend API and orchestration |
+| Curated knowledge base | Bilingual public information summaries |
+| Lexical retrieval | Default retrieval baseline |
+| Multilingual E5 | Optional local semantic search |
+| Qwen3 0.6B | Local model in the agent workflow |
+| Search tool | Constrained retrieval from approved records |
+| Evidence checks | Validate cited records and answer sentences |
 
-**Answer flow:** question → language and urgency checks → knowledge search → evidence checks → cited answer or refusal.
+**Flow:** User question → language and urgent-phrase checks → retrieval/tool use → evidence validation → cited response or abstention.
 
-*Speaker note:* The language model is not expected to answer from memory alone. It uses a constrained search tool, and the backend applies additional checks to the result.
+*Speaker note:* The language model does not have free control over the search arguments. The backend binds the original question, language, and result limit.
 
----
+## Slide 5. Safety and source handling
 
-## Slide 5. Data and safety approach
+- The knowledge base contains selected GOV.KZ and Adilet summaries.
+- The agent searches only the approved collection.
+- Answer sentences must match retrieved evidence.
+- Unsupported questions should receive an abstention.
+- Urgent phrases use a separate local information path.
 
-- The knowledge base contains selected summaries from public GOV.KZ and Adilet materials.
-- The search is limited to the approved knowledge collection.
-- Answers are expected to include references to retrieved sources.
-- If evidence is insufficient, the system should refuse instead of inventing details.
-- The urgent-information path is separate from ordinary answer generation.
+**The app provides information only. It does not dispatch help or send messages automatically.**
 
-**Important limitation:** source summaries and legal information must be reviewed for freshness. This prototype is not a legal authority or emergency dispatch service.
-
-*Speaker note:* We use public information and synthetic test questions. We do not claim that the current collection covers every possible situation.
-
----
+*Speaker note:* The urgent path returns a reviewed source summary and clearly states that no call or message has been sent.
 
 ## Slide 6. Evaluation design
 
 **Stage 5 automatic comparison**
-- 28 synthetic questions: 14 Russian and 14 Kazakh.
+- 28 synthetic questions.
+- 14 Russian and 14 Kazakh.
 - 18 supported-evidence cases.
 - 10 unsupported cases where refusal was expected.
-- Includes ordinary lookups, multi-source questions, and urgent cases.
+- Includes multi-source and urgent cases.
 
-The automated checks measure:
-- complete evidence coverage and citation IDs;
-- expected refusal behavior;
-- expected tool invocation;
-- urgent source routing;
-- function execution time.
+Checks:
+- Complete evidence coverage.
+- Citation IDs.
+- Expected refusal.
+- Expected tool invocation.
+- Urgent-source-first routing.
+- Backend function timing.
 
-*Speaker note:* These are engineering checks on a fixed test set. They are not a human assessment of factual accuracy or user experience.
-
----
+*Speaker note:* These are automated checks on a fixed synthetic dataset. They are not human scores for factual accuracy or user experience.
 
 ## Slide 7. Stage 5 results
 
@@ -111,66 +101,72 @@ The automated checks measure:
 | Correct refusal | 3/10 (30%) | 10/10 (100%) |
 | Expected tool calls | 12/14 (85.7%) | 14/14 (100%) |
 | Urgent source first | 2/4 (50%) | 4/4 (100%) |
-| Median ordinary lookup time | 10.46 s | 16.09 s |
+| Median ordinary lookup | 10.46 s | 16.09 s |
 
-**What changed**
-- Evidence coverage improved by 33.3 percentage points.
-- All 10 unsupported cases were refused in the after run.
-- Ordinary lookup became slower by about 54%.
+**Main result:** evidence coverage improved by 33.3 percentage points, but ordinary lookup became about 53.8% slower.
 
-*Speaker note:* The results show a trade-off. Evidence coverage and refusal checks improved, but ordinary questions took longer. We should not hide this latency regression.
+*Speaker note:* We present both the improvements and the latency regression. We do not hide the negative result.
 
----
+## Slide 8. Mobile implementation and verification
 
-## Slide 8. Urgent path and interpretation
+The repository README records:
+- 50 backend tests passed.
+- 2 Flutter widget tests passed.
+- Static analysis: no errors, two deprecation notices.
+- Russian and Kazakh agent smoke tests passed.
+- Mobile AI integration manually verified.
+- Emergency routing manually verified.
+- SOS confirmation dialog tested successfully.
 
-- Urgent source-first routing: 2/4 before, 4/4 after.
-- Median urgent backend function time: 6.16 s before, about 0.0016 s after.
-- This timing is measured inside a backend function.
-- It does not include HTTP transport, mobile rendering, or real-world conditions.
-- The urgent test set contains only four synthetic prompts.
+**Visual evidence to add:** insert one screenshot of the home screen, one Kazakh/Russian chat answer with its source reference, and one SOS confirmation screen from the exact tested build.
 
-**Interpretation:** this is a promising routing test, not proof of real-world emergency detection reliability.
+*Speaker note:* These are the verification results recorded by our team in the repository. We will show the application running and the relevant test output during the demonstration.
 
-*Speaker note:* We are careful about this metric. It does not mean that a user will receive help in 1.6 milliseconds, and the app does not send an emergency call.
+## Slide 9. Limitations
 
----
-
-## Slide 9. Limitations and next steps
-
-**Current limitations**
-- Small curated knowledge base.
+- The curated knowledge base covers selected topics only.
 - Some Russian multi-source questions remain incomplete.
-- Ordinary lookup latency increased in Stage 5.
-- Emergency phrase rules can miss situations or classify messages incorrectly.
-- Human evaluation and final integrated app verification are pending.
+- Median ordinary lookup increased to 16.09 seconds.
+- Urgent phrase detection is rule-based and can miss real situations.
+- The urgent function timing is not the full app response time.
+- Human evaluation has not been completed.
 
-**Next steps**
-1. Freeze and verify the integrated mobile/backend version.
-2. Complete independent two-rater human evaluation.
-3. Review source freshness and failed multi-source cases.
-4. Run final end-to-end checks and update the report.
+*Speaker note:* Stage 5 had only four urgent synthetic prompts. A 4/4 result is not proof that the application detects every real emergency.
 
-*Speaker note:* We will only add human scores after both raters complete the rubric independently and disagreements are reviewed.
+## Slide 10. Human evaluation and next steps
 
----
+**Prepared**
+- 28 frozen Stage 5 responses.
+- Human-evaluation worksheet.
+- Rubric for two independent raters.
 
-## Slide 10. Conclusion
+**Still pending**
+1. Independent scoring by both raters.
+2. Disagreement review and consensus.
+3. Final source freshness review.
+4. Final clean-checkout and live-demo evidence.
+5. Final submission branch and repository review.
 
-- AI-EL demonstrates a bilingual retrieval-based assistant for selected public safety information.
-- It connects answers to retrieved sources and supports refusal when evidence is missing.
-- Stage 5 improved evidence coverage, refusal behavior, tool use, and urgent routing.
-- The same comparison showed slower ordinary lookup time.
-- The project remains an academic prototype with important validation work still pending.
+*Speaker note:* We will not report human scores until both raters finish. The worksheet is a prepared evaluation record, not a completed result.
+
+## Slide 11. Conclusion
+
+- AI-EL combines a bilingual mobile application with a retrieval-based AI assistant.
+- It uses curated information, constrained tool use, citations, and refusal behavior.
+- Stage 5 improved evidence coverage, refusals, tool calls, and urgent-source routing.
+- Ordinary lookup became slower, and some multi-source failures remain.
+- AI-EL is an academic prototype, not a production emergency service.
 
 **Thank you. We are ready for your questions.**
 
 ---
 
-## Repository references
+## References
 
-- [Final report draft](FINAL_REPORT_DRAFT.md)
+- [Project report](FINAL_REPORT_DRAFT.md)
+- [Repository README](../README.md)
 - [Evaluation overview](../evaluation/README.md)
-- [Stage 5 paired comparison](../evaluation/stage5/comparison.md)
+- [Stage 5 comparison](../evaluation/stage5/comparison.md)
+- [Stage 4 evaluation](../evaluation/raw.md)
 - [Human evaluation rubric](../evaluation/RUBRIC.md)
 - [Human evaluation worksheet](https://docs.google.com/spreadsheets/d/1x8FusoHi0qIes9m2MOecwlQVZlxtRTJDtUqdqeQFGWY/edit?usp=sharing)
