@@ -83,9 +83,13 @@ AI-EL/
 
 ## Project Status
 
-**Planning and proposal stage.**
+**Backend foundation implemented; overall product remains an academic prototype in progress.**
 
-The features and technologies described above are planned and are not yet claimed to be implemented.
+The current backend implementation is on the `ai-implementation` pull request branch and has not yet been merged into `main`. It includes a FastAPI API, a bilingual lexical retrieval baseline, source metadata and extractive citations, safe abstention, an explicit knowledge-search tool, backend tests, and a GitHub Actions workflow.
+
+Important limitations: the current retriever is **lexical, not semantic embedding-based RAG**, and there is no LLM answer synthesis. The mobile client, curated official knowledge corpus, 30-question evaluation run, and final agent-process evidence must be implemented and verified before claiming the full product is complete.
+
+See [PR #1](https://github.com/Dinara0522/AI-EL/pull/1) for the backend implementation and its limitations.
 
 ## Development Timeline
 
