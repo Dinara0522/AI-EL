@@ -72,7 +72,7 @@ Choose `lexical` for baseline comparisons. Missing semantic dependencies or mode
 
 The seed contains editorial summaries checked on 2026-12-20 against [GOV.KZ RU](https://www.gov.kz/situations/677/1457?lang=ru), [GOV.KZ KK](https://www.gov.kz/situations/677/1457?lang=kk), [Әділет RU](https://old.adilet.zan.kz/rus/docs/Z1300000094#z58) and [Әділет KK](https://old.adilet.zan.kz/kaz/docs/Z1300000094#z58). Recheck legal currency before use. Citations identify the section and summary type.
 
-The offline diagnostic uses only the seed and `evaluation/questions.jsonl`. Expected IDs are provisional. Empty lists mean abstention. It reports missing and extra citations separately. The same questions informed threshold tuning. Stage 4 adds [crisis centre guidance in Russian](https://www.gov.kz/situations/677/1396?lang=ru) and [Kazakh](https://www.gov.kz/situations/677/1396?lang=kk). Independent bilingual human review is pending.
+The offline diagnostic uses only the seed and `evaluation/questions.jsonl`. Expected IDs are provisional. Empty lists mean abstention. It reports missing and extra citations separately. The same questions informed threshold tuning. Stage 4 adds [crisis centre guidance in Russian](https://www.gov.kz/situations/677/1396?lang=ru) and [Kazakh](https://www.gov.kz/situations/677/1396?lang=kk). A separate two-rater human review of the 28 frozen Stage 5 responses is complete; see the [evaluation summary](evaluation/README.md).
 
 ## Backend quick start
 
@@ -135,6 +135,7 @@ See `/docs` for request schemas. Ingestion is disabled until the server has an `
 - [Backend notes](backend/README.md)
 - [Evaluation overview](evaluation/README.md)
 - [Human evaluation rubric](evaluation/RUBRIC.md)
+- [Human evaluation results](evaluation/README.md#human-evaluation-results)
 - [Tests plan](tests/README.md)
 
 ## Team
@@ -168,6 +169,10 @@ Backend URL for Android emulator: http://10.0.2.2:8001.
 - Mobile AI integration: manually verified.
 - Emergency routing: manually verified.
 - SOS confirmation dialog: tested successfully.
+
+## Human evaluation
+
+Two raters reviewed 28 frozen Stage 5 responses (14 Russian, 14 Kazakh). Results: retrieval relevance 14/14, language match 28/28, safe abstention 10/10, and expected tool selection 14/14 on applicable cases. Factual correctness: 26 full scores and 2 partial scores. Citation correctness: 16 full scores and 2 zero scores among 18 applicable responses. Both weaker cases were Russian multi-source questions where the assistant abstained because one required source was missing. See [evaluation details](evaluation/README.md#human-evaluation-results).
 
 ## Limitations
 
