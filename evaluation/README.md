@@ -55,3 +55,13 @@ Store the fixed bilingual question set, evaluation rubric, runner, raw run outpu
 Minimum: 30 questions across Kazakh and Russian. Include supported, multi-hop, paraphrased, and unsupported questions. Every result must be reproducible and grounded in a human-reviewed expected-evidence rubric.
 
 Do not report metrics until a run has actually completed. Record retrieval relevance, factual correctness, citation correctness, language match, safe abstention, tool selection, and failures.
+
+## Human Evaluation Worksheet
+
+The working human-evaluation worksheet is available as a read-only Google Sheets document:
+
+[AI-EL Human Evaluation Worksheet](https://docs.google.com/spreadsheets/d/1x8FusoHi0qIes9m2MOecwlQVZlxtRTJDtUqdqeQFGWY/edit?usp=sharing)
+
+It contains 28 frozen Stage 5 agent responses with their returned citations and separate fields for two independent raters. Human scoring and consensus are pending. The worksheet is shared as Viewer for anyone with the link; editing access remains limited to the project owners/collaborators.
+
+The worksheet is a working evaluation record, not a completed human-evaluation result. Do not report human scores or consensus metrics until both raters have completed independent scoring and disagreements have been reviewed.
