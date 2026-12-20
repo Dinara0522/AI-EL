@@ -1,8 +1,8 @@
-# AI-EL — AI-Powered Women's Safety & Information Platform
+﻿# AI-EL — AI-Powered Women's Safety & Information Platform
 
 Bilingual (Kazakh/Russian) academic prototype for access to safety information and trusted support resources in Kazakhstan.
 
-> **Status:** implementation in progress. Features marked as implemented must be verified against the running application; this repository does not claim production readiness or emergency-service integration.
+> **Status:** working academic prototype. Features marked as implemented must be verified against the running application; this repository does not claim production readiness or emergency-service integration.
 
 ## Current implementation
 
@@ -107,6 +107,7 @@ pytest -q
 | GET | `/api/v1/sources` | List indexed source metadata |
 | POST | `/api/v1/chat` | Retrieve evidence and return cited excerpts or abstain |
 | POST | `/api/v1/agent/search` | Invoke the auditable knowledge-search tool |
+| POST | `/api/v1/agent/chat` | Local LLM agent with verified citations and safety checks |
 
 See `/docs` for request schemas. Ingestion is disabled until the server has an `AI_EL_INGEST_KEY` environment variable. Send the matching `X-Ingest-Key` header from a trusted admin client only. See [backend configuration](backend/README.md) for storage and access requirements.
 
@@ -134,3 +135,35 @@ See `/docs` for request schemas. Ingestion is disabled until the server has an `
 - **Dinara Bergen:** AI/backend, retrieval, agent tool, evaluation.
 - **Symbat:** mobile UI, localization, SOS/trusted-contact flow, integration.
 - **Both:** testing, safety review, documentation, and final presentation.
+
+## Flutter Mobile Application
+
+The application supports Russian and Kazakh languages, AI chat, official source citations, SOS numbers, trusted contacts and manual data clearing.
+
+### Running the application
+
+1. Start the local Qwen model server.
+2. From backend, run `.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8001`.
+3. Start an Android emulator.
+4. Open the mobile/app directory.
+5. Run `flutter pub get`.
+6. Run `flutter run`.
+
+Backend URL for Android emulator: http://10.0.2.2:8001.
+
+## Verification Results
+
+- Backend tests: 50 passed.
+- Flutter widget tests: 2 passed.
+- Total: 52 passed.
+- Static analysis: no errors, two deprecation notices.
+- Russian and Kazakh agent smoke tests: passed.
+- Mobile AI integration: manually verified.
+- Emergency routing: manually verified.
+- SOS confirmation dialog: tested successfully.
+
+## Limitations
+
+This is an academic prototype, not a production emergency service. No automatic emergency calls or messages are sent. Only synthetic test data should be used.
+
+
