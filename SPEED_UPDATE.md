@@ -1,0 +1,4 @@
+# Experimental compact generation
+Opt in with AI_EL_COMPACT_GENERATION=1 in the FastAPI process environment. Default remains the previous implementation. Restart FastAPI after changing the setting. The first native tool call, retrieval, source verification, emergency routing and final claim checks are unchanged. The second model call selects sentence IDs with a 96-token limit rather than copying full sentences with a 384-token limit. Invalid selections abstain. No chat cache is added. No model weights or evaluation results changed.
+
+Validation: 54 passed, 1 skipped in the available Python environment; compact tests use mocked HTTP, not actual Qwen inference. Real speed and answer quality are unverified. Compare identical synthetic prompts with flag off/on on the same hardware, after warmup, and check source coverage, abstentions and human relevance before enabling by default. Rollback: remove AI_EL_COMPACT_GENERATION and restart FastAPI.

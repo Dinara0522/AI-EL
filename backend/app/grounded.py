@@ -42,6 +42,28 @@ def verified(rows, language):
     return evidence
 
 
+# Narrow, deterministic navigation route; never presented as LLM generation.
+GENERAL_HELP = re.compile(
+    r"(?:куда (?:обратиться|звонить) (?:при (?:домашнем|бытовом) насилии|в случае (?:домашнего|бытового) насилия)(?: в казахстане)?|"
+    r"(?:қазақстанда )?тұрмыстық зорлық[- ]зомбылық (?:кезінде|болған жағдайда) қайда (?:хабарласуға болады|жүгіну керек|жүгінуге болады))\??"
+)
+
+
+def general_help(payload, store):
+    if not GENERAL_HELP.fullmatch(normalize(payload.question)) or store is None or payload.top_k < 2:
+        return None
+    required = {f"{key}-{payload.language}" for key in ("help", "urgent")}
+    indexed = {d.id: d for d in store.list_documents()}
+    docs = [d for d in curated() if d.id in required and indexed.get(d.id) == d]
+    if len(docs) != 2:
+        return None
+    citations = [Citation(**d.model_dump(mode="json"), document_id=d.id, excerpt=d.text) for d in docs]
+    log.info("route=verified_navigation verified=%d", len(docs))
+    return ChatResponse(answer="\n".join(f"[{i+1}] {d.text}" for i, d in enumerate(docs)),
+                        language=payload.language, citations=citations, abstained=False,
+                        retrieved_count=len(docs), mode="verified_navigation")
+
+
 def run_agent(payload, store, model: LocalLLM):
     language = payload.language
     evidence = {}
@@ -59,6 +81,9 @@ def run_agent(payload, store, model: LocalLLM):
     required = required_sources(text, language)
     if outside_scope(text) or not required or len(required) > payload.top_k or not enough_context(text, required):
         return abstain()
+    navigation = general_help(payload, store)
+    if navigation:
+        return navigation
     try:
         messages = model.search_call(payload.question, language)
         if not messages:
@@ -92,7 +117,7 @@ def run_agent(payload, store, model: LocalLLM):
             sentences = re.split(r"(?<=[.!?])\s+", doc.text)
             excerpt = doc.text
             if len(required) == 1 and doc.id.startswith("help-"):
-                excerpt = " ".join(s for s in sentences if s in selected[doc.id])
+                excerpt = " ".join(s for s in sentences if s in selected.get(doc.id, set()))
                 if re.search(r"язык|тіл|ноч|түн|час|время|уақыт", text) and sentences[0] not in excerpt:
                     return abstain()
             citations.append(Citation(**doc.model_dump(mode="json"), document_id=doc.id,

@@ -44,7 +44,7 @@ def required_sources(text, language):
     """Return allowed record IDs, or an empty set for an unknown intent."""
     keys = set()
     if re.search(r"(?:домашн|бытов)\w*\s+насили|тұрмыстық\s+зорлық", text):
-        if re.search(r"куда|обрат|помощ|звон|қайда|жүгін|көмек|қоңырау", text):
+        if re.search(r"куда|обрат|помощ|звон|қайда|жүгін|көмек|қоңырау|хабарлас", text):
             keys.add("help")
     if re.search(r"данн|дерек|мәлімет", text):
         keys.update(k for k in ("edit", "block") if re.search(TOPICS[k], text))
@@ -68,7 +68,7 @@ def enough_context(text, required):
     for key in required:
         if key.startswith("help-") and not re.search(
             r"язык|тіл|қазақ|орыс|русск|казах|ноч|түн|час|тәулік|время|уақыт|когда|"
-            r"круглосуточ|выходн|демалыс|помощ|көмек|психолог|қолдау|прав|құқы|консультац|кеңес", text
+            r"круглосуточ|выходн|демалыс|куда|обрат|звон|қайда|жүгін|хабарлас|қоңырау|помощ|көмек|психолог|қолдау|прав|құқы|консультац|кеңес", text
         ):
             return False
         if key.startswith("access-") and not re.search(

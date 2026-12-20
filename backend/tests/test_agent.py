@@ -122,3 +122,20 @@ def test_disabled_without_model(scenario, monkeypatch):
     with pytest.raises(HTTPException) as caught:
         run_agent(scenario[0], None, LocalLLM())
     assert caught.value.status_code == 503 and not scenario[-1]
+
+
+@pytest.mark.parametrize("selection,accepted", [
+    ({"ids": ["0"]}, True), ({"ids": []}, False),
+    ({"ids": ["999"]}, False), ({"ids": [0]}, False),
+    ({"ids": ["0"], "extra": True}, False),
+])
+def test_compact_selection(scenario, monkeypatch, selection, accepted):
+    payload, messages, rows, sent = scenario
+    monkeypatch.setenv("AI_EL_COMPACT_GENERATION", "1")
+    messages[1]["content"] = json.dumps(selection)
+    result = run_agent(payload, None, LocalLLM())
+    assert result.abstained is not accepted
+    assert sent[1]["max_tokens"] == 96
+    assert sent[0]["tools"][0]["function"]["name"] == TOOL
+    if accepted:
+        assert result.citations[0].excerpt in rows[0]["excerpt"]

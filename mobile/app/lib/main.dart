@@ -1,4 +1,4 @@
-﻿import 'dart:convert';
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
@@ -12,7 +12,76 @@ class AiEl extends StatefulWidget {
   State<AiEl> createState() => _AiElState();
 }
 
-class _AiElState extends State<AiEl> {
+class _AiElState extends State<AiEl> with WidgetsBindingObserver {
+  bool unlocked = false;
+  int session = 0;
+  String display = '0';
+  double? operand;
+  String? operation;
+  bool fresh = true;
+  final navigatorKey = GlobalKey<NavigatorState>();
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed && unlocked) lock();
+  }
+  void lock() {
+    navigatorKey.currentState?.popUntil((route) => route.isFirst);
+    FocusManager.instance.primaryFocus?.unfocus();
+    setState(() {
+      unlocked = false; session++; busy = false; page = 0;
+      messages.clear(); input.clear(); contact.clear();
+      display = '0'; operand = null; operation = null; fresh = true;
+    });
+  }
+  void calculate(String key) {
+    setState(() {
+      if (key == 'AC') { display = '0'; operand = null; operation = null; fresh = true; return; }
+      if (key == '=' && display == '2580' && operation == null) {
+        unlocked = true; display = '0'; fresh = true; return;
+      }
+      if (key == '⌫') { display = display.length > 1 ? display.substring(0, display.length - 1) : '0'; if (display == '-') display = '0'; return; }
+      final n = double.tryParse(display) ?? 0;
+      if (key == '±') { display = (-n).toString(); return; }
+      if (key == '%') { display = (n / 100).toString(); return; }
+      if (['+','−','×','÷','='].contains(key)) {
+        if (operand != null && operation != null && !fresh) {
+          final a = operand!;
+          final result = switch (operation) { '+' => a+n, '−' => a-n, '×' => a*n, '÷' => a/n, _ => n };
+          display = result.isFinite ? (result == result.roundToDouble() && result.abs() < 1e15 ? result.toInt().toString() : result.toStringAsPrecision(10)) : 'Error';
+        }
+        operand = key == '=' ? null : double.tryParse(display);
+        operation = key == '=' ? null : key; fresh = true; return;
+      }
+      if (fresh || display == 'Error') { display = '0'; fresh = false; }
+      if (key == '.' && display.contains('.')) return;
+      if (display.length >= 15) return;
+      display = display == '0' && key != '.' ? key : display + key;
+    });
+  }
+  Widget calculator() => Scaffold(
+    backgroundColor: const Color(0xFF17191D),
+    body: SafeArea(child: Padding(padding: const EdgeInsets.all(16), child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const Text('Calculator', style: TextStyle(color: Colors.white70, fontSize: 20)),
+        Expanded(child: Align(alignment: Alignment.bottomRight, child: FittedBox(fit: BoxFit.scaleDown, child: Text(display, style: const TextStyle(color: Colors.white, fontSize: 64))))),
+        const SizedBox(height: 24),
+        for (final row in [['AC','±','%','÷'],['7','8','9','×'],['4','5','6','−'],['1','2','3','+'],['0','.','⌫','=']])
+          Expanded(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            for (final key in row) Expanded(child: Padding(padding: const EdgeInsets.all(4), child: FilledButton(
+              style: FilledButton.styleFrom(backgroundColor: ['÷','×','−','+','='].contains(key) ? const Color(0xFFB66A20) : const Color(0xFF35383E), foregroundColor: Colors.white, padding: EdgeInsets.zero, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24))),
+              onPressed: () => calculate(key), child: Text(key, style: const TextStyle(fontSize: 25)),
+            )))
+          ])),
+      ],
+    ))),
+  );
+
   bool kk = false;
   bool busy = false;
   int page = 0;
@@ -25,7 +94,9 @@ class _AiElState extends State<AiEl> {
   Future<void> send() async {
     final question = input.text.trim();
     if (question.isEmpty || busy) return;
-    final language = kk ? 'kk' : 'ru';
+    final language = RegExp(r'[әғқңөұүһі]', caseSensitive: false).hasMatch(question) ? 'kk' : (kk ? 'kk' : 'ru');
+    final requestSession = session;
+    FocusManager.instance.primaryFocus?.unfocus();
     setState(() {
       messages.add({'user': true, 'text': question});
       input.clear();
@@ -51,16 +122,17 @@ class _AiElState extends State<AiEl> {
       }
 
       final data = jsonDecode(utf8.decode(response.bodyBytes));
-      if (!mounted) return;
+      if (!mounted || requestSession != session) return;
       setState(() {
         messages.add({
           'user': false,
           'text': data['answer'] ?? '',
           'citations': data['citations'] ?? [],
+          'mode': data['mode'],
         });
       });
     } catch (_) {
-      if (!mounted) return;
+      if (!mounted || requestSession != session) return;
       setState(() {
         messages.add({
           'user': false,
@@ -71,7 +143,7 @@ class _AiElState extends State<AiEl> {
         });
       });
     } finally {
-      if (mounted) setState(() => busy = false);
+      if (mounted && requestSession == session) setState(() => busy = false);
     }
   }
 
@@ -93,12 +165,12 @@ class _AiElState extends State<AiEl> {
         ],
       ),
     );
-    if (confirmed != true) return;
+    if (confirmed != true || !unlocked || !mounted) return;
     bool opened = false;
     try {
       opened = await launchUrl(Uri(scheme: 'tel', path: number));
     } catch (_) {}
-    if (!opened && mounted) {
+    if (!opened && mounted && unlocked) {
       ScaffoldMessenger.of(pageContext).showSnackBar(
         SnackBar(content: Text(tr(
           'Наберите номер вручную: $number',
@@ -220,7 +292,7 @@ class _AiElState extends State<AiEl> {
                             crossAxisAlignment:
                                 CrossAxisAlignment.start,
                             children: [
-                              Text(user ? tr('Вы', 'Сіз') : 'AI-EL',
+                              Text(user ? tr('Вы', 'Сіз') : (m['mode'] == 'verified_navigation' ? tr('Справка из источников', 'Дереккөздерден анықтама') : 'AI-EL'),
                                 style: const TextStyle(
                                   fontWeight: FontWeight.bold)),
                               const SizedBox(height: 8),
@@ -238,8 +310,7 @@ class _AiElState extends State<AiEl> {
                                     }
                                   },
                                   child: Text(
-                                    c['title']?.toString() ??
-                                    tr('Источник', 'Дереккөз'),
+                                    [c['title'], c['publisher'], c['section'], c['checked_at']].where((v) => v != null).join(' • '),
                                   ),
                                 ),
                             ],
@@ -250,7 +321,7 @@ class _AiElState extends State<AiEl> {
                   },
                 ),
         ),
-        if (busy) const LinearProgressIndicator(),
+        if (busy) ...[const LinearProgressIndicator(), Padding(padding: const EdgeInsets.all(8), child: Text(tr('Ищу ответ в официальных источниках…', 'Ресми дереккөздерден жауап іздеудемін…')))],
         Padding(
           padding: const EdgeInsets.all(12),
           child: Row(
@@ -355,6 +426,7 @@ class _AiElState extends State<AiEl> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     input.dispose();
     contact.dispose();
     super.dispose();
@@ -364,7 +436,8 @@ class _AiElState extends State<AiEl> {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'AI-EL',
+      title: 'Calculator',
+      navigatorKey: navigatorKey,
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(
@@ -372,11 +445,12 @@ class _AiElState extends State<AiEl> {
         ),
         scaffoldBackgroundColor: const Color(0xFFF2F6F8),
       ),
-      home: Scaffold(
+      home: !unlocked ? calculator() : Scaffold(
         appBar: AppBar(
           title: const Text('AI-EL',
             style: TextStyle(fontWeight: FontWeight.bold)),
           actions: [
+            IconButton(onPressed: lock, icon: const Icon(Icons.calculate_outlined), tooltip: tr('Быстрый выход', 'Жылдам шығу')),
             TextButton(
               onPressed: () => setState(() => kk = !kk),
               child: Text(kk ? 'KZ | RU' : 'RU | KZ'),
@@ -387,7 +461,7 @@ class _AiElState extends State<AiEl> {
           builder: (ctx) {
             pageContext = ctx;
             return _PageContent(
-              child: [home(), chat(), emergency(), contacts()][page],
+              child: switch (page) { 0 => home(), 1 => chat(), 2 => emergency(), _ => contacts() },
             );
           },
         ),
