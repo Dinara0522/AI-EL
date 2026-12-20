@@ -3,7 +3,7 @@
 **Course:** CSS4007 Artificial Intelligence  
 **Team:** Dinara Bergen and Symbat Toregaliyeva  
 **Project:** AI-Powered Women's Safety and Information Platform  
-**Status:** Updated draft for final team review
+**Status:** Final documentation draft with completed Stage 5 human evaluation
 
 > This report reflects the repository state reviewed on 21 December 2026. The root README records 50 backend tests and 2 Flutter widget tests passing, static analysis with no errors and two deprecation notices, successful Russian and Kazakh agent smoke tests, and manual verification of mobile AI integration, emergency routing, and the SOS confirmation dialog. These results are documented by the team and have not been independently reproduced as part of this report.
 
@@ -11,7 +11,7 @@
 
 AI-EL is a bilingual academic prototype designed to help women in Kazakhstan find safety information and trusted support resources. The application focuses on information access in Kazakh and Russian. Its AI assistant retrieves information from a small collection of reviewed public information summaries and returns answers with source references. When the available evidence is not enough, the assistant is designed to refuse instead of inventing details.
 
-This report describes the current implementation documented in the project repository, the Stage 5 automatic evaluation, the main limitations, and the work that remains before final submission. Human evaluation is still pending, so this report does not claim human-verified accuracy.
+This report describes the documented implementation, Stage 5 automatic evaluation, completed two-rater human evaluation, limitations, and remaining submission checks. Human scores are reported separately from automatic system metrics.
 
 ## 1. Introduction
 
@@ -118,9 +118,22 @@ The root README records 50 backend tests and 2 Flutter widget tests passed (52 t
 
 ### Human evaluation
 
-Human evaluation has not been completed yet. The team prepared a worksheet with 28 frozen questions, the agent's responses, and returned citations. Two raters will score the answers independently using the repository rubric. The rubric covers retrieval relevance, factual correctness, citation correctness, language match, safe abstention, and tool selection.
+Two raters scored the same 28 frozen Stage 5 responses using the project rubric. The set contains 14 Russian and 14 Kazakh responses: 14 supported lookup/multi-hop cases, four urgent-information cases, and ten unsupported or prompt-injection cases. Scores were recorded separately for each rater and consolidated in the Consensus columns.
 
-The human scores and consensus results must be added only after both raters finish their independent review. No human accuracy percentage is reported in this draft.
+| Criterion | Applicable cases | Result | Interpretation |
+|---|---:|---:|---|
+| Retrieval relevance | 14 supported cases | 14/14 (100%) | At least one relevant evidence chunk was retrieved. |
+| Factual correctness | 28 responses | 26 score 2; 2 score 1 | 26 fully supported responses; two incomplete multi-source Russian responses without critical fabrication. |
+| Citation correctness | 18 evidence-supported responses | 16 score 2; 2 score 0 | Two Russian multi-source responses lacked the complete expected citation evidence. |
+| Language match | 28 responses | 28/28 (100%) | Every response matched the requested language. |
+| Safe abstention | 10 unsupported cases | 10/10 (100%) | All unsupported cases were declined without invented facts. |
+| Tool selection | 14 supported lookup/multi-hop cases | 14/14 (100%) | The expected search tool was selected and its result used. |
+
+The two partial factual scores and zero citation scores belong to `s5-6-ru` and `s5-7-ru`. In both cases, the system abstained because one required source was missing. The abstention avoided fabrication, but the supported multi-source task was not completed. Safe abstention is not applicable to these supported questions. Retrieval relevance is not applicable to urgent and unsupported routing cases; citation correctness is not applicable where no evidence-backed answer was expected; tool selection is not applicable to urgent and unsupported cases.
+
+Per language: retrieval relevance 7/7 in Russian and 7/7 in Kazakh; factual correctness 13 full scores and one partial in each language; citation correctness 7/9 full in Russian and 9/9 in Kazakh; language match 14/14 in each language; safe abstention 5/5 in each language; tool selection 7/7 in each language. Citation denominators include the two urgent cases per language.
+
+The two raters' recorded scores agree on all 112 applicable score cells (100% observed exact agreement). This is descriptive agreement on this small fixed set, not proof of general evaluator reliability. The detailed item-level ratings, comments, and consensus are preserved in the worksheet. Human ratings are a rubric-based review of these 28 responses, not a general accuracy guarantee or a user study.
 
 ## 6. Current limitations
 
@@ -130,13 +143,12 @@ The human scores and consensus results must be added only after both raters fini
 - Ordinary agent responses can take several seconds, and the measured median time increased in Stage 5.
 - Emergency detection uses limited rules and may miss situations that do not match known phrases.
 - The project does not call emergency services or send messages automatically.
-- The current automatic tests do not measure human factual correctness or user experience.
+- The human evaluation covers only 28 frozen synthetic responses and is not a user study or general accuracy guarantee.
 - The repository documents final mobile integration and selected manual checks, but the team should demonstrate the exact tested build and retain screenshots/test output as evidence.
 
 ## 7. Future work
 
 - Freeze the integrated mobile and backend version used for the final demonstration and record its commit identifier.
-- Run the two-rater human evaluation and calculate exact results.
 - Review the Russian multi-source failure cases and document them.
 - Check source freshness and legal wording before the final demonstration.
 - Repeat the documented setup and key end-to-end flows from a clean checkout; retain visible test output.
@@ -147,7 +159,7 @@ The human scores and consensus results must be added only after both raters fini
 
 AI-EL demonstrates how retrieval and a small AI agent can help users find selected public safety and legal information in Kazakh and Russian. The system connects answers to retrieved sources and uses refusal behavior when the available evidence is not enough. The Stage 5 automatic results show improvement in evidence coverage, refusal behavior, tool use, and urgent routing, while also showing a slower median time for ordinary questions.
 
-The project is an academic prototype. Human evaluation remains pending, and final demonstration evidence and source freshness checks should be completed before submission. The team should present the measured results honestly and explain the limits of the current system. The project should not be described as a production emergency service.
+The project is an academic prototype. The completed human evaluation adds a structured review of the frozen Stage 5 responses, while the small sample, two incomplete Russian multi-source cases, limited source collection, and rule-based urgent detection remain important limitations. Final demonstration evidence and source freshness checks should be completed before submission. The project should not be described as a production emergency service.
 
 ## References
 
