@@ -1,5 +1,17 @@
 # Evaluation
 
+## Evaluation status and summary
+
+The repository contains two separate automatic evaluation stages. Keep their datasets and denominators separate.
+
+- **Stage 4:** 30 synthetic prompts (15 paired cases) comparing lexical, semantic, and agent modes. The detailed automatic metrics and failures are in [raw.md](raw.md).
+- **Stage 5:** 28 synthetic prompts (14 Russian and 14 Kazakh), including 18 supported-evidence cases and 10 expected-refusal cases. The paired before/after comparison is in [stage5/comparison.md](stage5/comparison.md).
+- **Human evaluation:** rubric and worksheet are prepared, but independent scoring by two raters and consensus review are still pending.
+
+Stage 5 improved complete evidence coverage from 10/18 (55.6%) to 16/18 (88.9%), correct refusal from 3/10 (30%) to 10/10 (100%), expected tool calls from 12/14 (85.7%) to 14/14 (100%), and urgent source-first routing from 2/4 (50%) to 4/4 (100%). Median ordinary lookup time increased from 10.46 to 16.09 seconds. Urgent timing is backend function time only, not end-to-end response time.
+
+The automatic comparisons do not score answer factuality or human relevance. Do not present them as a human accuracy result. The two Russian multi-source misses in Stage 5 after-run remain limitations.
+
 ## Stage 5
 
 The frozen agent and updated agent each ran once on 28 new questions, using the same models and server settings as Stage 4. Across 18 supported prompts, complete coverage rose from 10 to 16. Among the four two-source prompts, coverage rose from zero to two. The new agent declined s5-6-ru and s5-7-ru because retrieval returned only access-ru and support-ru respectively. The expected refusals improved from 3/10 to 10/10. All ten new refusals used application rules. These scores include routing and server-side evidence assembly and cannot be attributed solely to Qwen.
