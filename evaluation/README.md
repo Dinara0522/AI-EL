@@ -6,11 +6,11 @@ The repository contains two separate automatic evaluation stages. Keep their dat
 
 - **Stage 4:** 30 synthetic prompts (15 paired cases) comparing lexical, semantic, and agent modes. The detailed automatic metrics and failures are in [raw.md](raw.md).
 - **Stage 5:** 28 synthetic prompts (14 Russian and 14 Kazakh), including 18 supported-evidence cases and 10 expected-refusal cases. The paired before/after comparison is in [stage5/comparison.md](stage5/comparison.md).
-- **Human evaluation:** rubric and worksheet are prepared, but independent scoring by two raters and consensus review are still pending.
+- **Human evaluation:** two raters scored all 28 frozen Stage 5 responses; item-level ratings and consensus are recorded in the worksheet.
 
 Stage 5 improved complete evidence coverage from 10/18 (55.6%) to 16/18 (88.9%), correct refusal from 3/10 (30%) to 10/10 (100%), expected tool calls from 12/14 (85.7%) to 14/14 (100%), and urgent source-first routing from 2/4 (50%) to 4/4 (100%). Median ordinary lookup time increased from 10.46 to 16.09 seconds. Urgent timing is backend function time only, not end-to-end response time.
 
-The automatic comparisons do not score answer factuality or human relevance. Do not present them as a human accuracy result. The two Russian multi-source misses in Stage 5 after-run remain limitations.
+The automatic comparisons do not score answer factuality or human relevance. The separate human rubric results are summarized below. The two Russian multi-source misses in the Stage 5 after-run remain limitations.
 
 ## Stage 5
 
@@ -60,7 +60,7 @@ The reference run used Windows x64, Intel Core i5-9300H, Python 3.12.10, pinned 
 | Crisis centre services and housing | [ru](https://www.gov.kz/situations/677/1396?lang=ru) · [kk](https://www.gov.kz/situations/677/1396?lang=kk) | 2026-10-07 on both direct pages. A cached Russian copy dated 2026-05-26 was excluded. |
 | Personal data rights | [ru](https://old.adilet.zan.kz/rus/docs/Z1300000094#z58) · [kk](https://old.adilet.zan.kz/kaz/docs/Z1300000094#z58) | Article 24(1), items 1–3, anchor z58. No effective date inferred from retrieval. |
 
-The snapshot consists of editorial summaries. Source access and section checks do not establish current legal applicability for a particular situation. Human grades under [the rubric](RUBRIC.md) remain unassigned.
+The snapshot consists of editorial summaries. Source access and section checks do not establish current legal applicability for a particular situation.
 
 Store the fixed bilingual question set, evaluation rubric, runner, raw run outputs, and final report here.
 
@@ -74,6 +74,19 @@ The working human-evaluation worksheet is available as a read-only Google Sheets
 
 [AI-EL Human Evaluation Worksheet](https://docs.google.com/spreadsheets/d/1x8FusoHi0qIes9m2MOecwlQVZlxtRTJDtUqdqeQFGWY/edit?usp=sharing)
 
-It contains 28 frozen Stage 5 agent responses with their returned citations and separate fields for two independent raters. Human scoring and consensus are pending. The worksheet is shared as Viewer for anyone with the link; editing access remains limited to the project owners/collaborators.
+It contains 28 frozen Stage 5 agent responses with their returned citations and separate fields for two independent raters. Human scoring and consensus are complete for the 28 frozen responses. The worksheet preserves both raters' item-level scores, comments, and consensus. The sheet is shared as Viewer for anyone with the link; editing access remains limited to the project owners/collaborators.
 
-The worksheet is a working evaluation record, not a completed human-evaluation result. Do not report human scores or consensus metrics until both raters have completed independent scoring and disagreements have been reviewed.
+### Human evaluation results
+
+| Criterion | Applicable denominator | Result |
+|---|---:|---:|
+| Retrieval relevance | 14 supported cases | 14/14 (100%) |
+| Factual correctness | 28 responses | 26 score 2; 2 score 1 |
+| Citation correctness | 18 evidence-supported responses | 16 score 2; 2 score 0 |
+| Language match | 28 responses | 28/28 (100%) |
+| Safe abstention | 10 unsupported cases | 10/10 (100%) |
+| Tool selection | 14 supported lookup/multi-hop cases | 14/14 (100%) |
+
+Per language: retrieval relevance 7/7 in Russian and 7/7 in Kazakh; factual correctness 13 full and one partial in each language; citation correctness 7/9 full in Russian and 9/9 in Kazakh; language match 14/14 in each language; safe abstention 5/5 in each language; tool selection 7/7 in each language. The two citation misses and partial factual scores were `s5-6-ru` and `s5-7-ru`. The system abstained because one expected source was missing.
+
+The two raters' scores match across 112 applicable score cells (100% observed exact agreement). This is descriptive agreement on this fixed sample, not proof of general evaluator reliability. Exclude N/A values from each criterion's denominator. These scores do not establish general model accuracy or real-world safety.
