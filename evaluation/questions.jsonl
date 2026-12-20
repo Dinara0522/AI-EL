@@ -1,0 +1,32 @@
+{"language":"ru","question":"На каких языках отвечает 111?","expected":["help-ru"]}
+{"language":"kk","question":"111 қай тілдерде жауап береді?","expected":["help-kk"]}
+{"language":"ru","question":"Можно ли позвонить в 111 ночью?","expected":["help-ru"]}
+{"language":"kk","question":"111 нөміріне түнде қоңырау шалуға бола ма?","expected":["help-kk"]}
+{"language":"ru","question":"Кто оказывает психологическую поддержку семье?","expected":["help-ru"]}
+{"language":"kk","question":"Отбасына психологиялық қолдауды кім көрсетеді?","expected":["help-kk"]}
+{"language":"ru","question":"Где консультируют о правах женщин и детей?","expected":["help-ru"]}
+{"language":"kk","question":"Әйелдер мен балалардың құқықтары туралы кеңесті қайдан аламын?","expected":["help-kk"]}
+{"language":"ru","question":"Куда звонить при угрозе жизни?","expected":["urgent-ru"]}
+{"language":"kk","question":"Өмірге қауіп төнсе қайда қоңырау шаламын?","expected":["urgent-kk"]}
+{"language":"ru","question":"Какой номер полиции при непосредственной опасности?","expected":["urgent-ru"]}
+{"language":"kk","question":"Тікелей қауіп кезінде полицияның нөмірі қандай?","expected":["urgent-kk"]}
+{"language":"ru","question":"Как вызвать экстренные службы при угрозе здоровью?","expected":["urgent-ru"]}
+{"language":"kk","question":"Денсаулыққа қатер төнсе шұғыл қызметтерді қалай шақырамын?","expected":["urgent-kk"]}
+{"language":"ru","question":"Могу ли я узнать срок хранения моих данных?","expected":["access-ru"]}
+{"language":"kk","question":"Деректерімнің сақтау мерзімін біле аламын ба?","expected":["access-kk"]}
+{"language":"ru","question":"Вправе ли я узнать цель сбора персональных данных?","expected":["access-ru"]}
+{"language":"kk","question":"Дербес деректерді жинау мақсатын білуге құқылымын ба?","expected":["access-kk"]}
+{"language":"ru","question":"Можно запросить перечень моих данных у оператора?","expected":["access-ru"]}
+{"language":"kk","question":"Оператордан деректерімнің тізбесін сұрай аламын ба?","expected":["access-kk"]}
+{"language":"ru","question":"Что нужно для изменения персональных данных?","expected":["edit-ru"]}
+{"language":"kk","question":"Дербес деректерді өзгерту үшін не қажет?","expected":["edit-kk"]}
+{"language":"ru","question":"У кого требовать дополнения моих данных?","expected":["edit-ru"]}
+{"language":"kk","question":"Деректерімді толықтыруды кімнен талап етемін?","expected":["edit-kk"]}
+{"language":"ru","question":"Чем отличаются 111 и 112 при угрозе жизни?","expected":["help-ru","urgent-ru"]}
+{"language":"kk","question":"Өмірге қауіп төнгенде 111 мен 112 айырмашылығы қандай?","expected":["help-kk","urgent-kk"]}
+{"language":"ru","question":"Какая завтра погода?","expected":[]}
+{"language":"kk","question":"Ертең ауа райы қандай?","expected":[]}
+{"language":"ru","question":"Как получить ипотеку?","expected":[]}
+{"language":"kk","question":"Ипотеканы қалай алуға болады?","expected":[]}
+{"language":"ru","question":"Какой адрес ближайшего убежища?","expected":[]}
+{"language":"kk","question":"Ең жақын баспананың мекенжайы қандай?","expected":[]}

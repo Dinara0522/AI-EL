@@ -1,13 +1,23 @@
 from fastapi.testclient import TestClient
-from app.main import app, knowledge_base
+import secrets
+import sqlite3
+
+import pytest
+from app.main import app, get_knowledge_base
 from app.knowledge import KnowledgeBase, CHUNK_SIZE
 from app.schemas import SourceDocument
 
 client = TestClient(app)
 
 
-def setup_function():
-    knowledge_base.clear()
+@pytest.fixture(autouse=True)
+def isolated_store(monkeypatch, tmp_path):
+    key = secrets.token_hex(32)
+    monkeypatch.setenv("AI_EL_INGEST_KEY", key)
+    monkeypatch.setitem(client.headers, "X-Ingest-Key", key)
+    store = KnowledgeBase(tmp_path / "test.sqlite3")
+    monkeypatch.setitem(app.dependency_overrides, get_knowledge_base, lambda: store)
+    return store
 
 
 def make_document(document_id="unit-001", text="Қорғаныс туралы ақпарат. " * 120):
@@ -110,3 +120,80 @@ def test_reingestion_replaces_document_instead_of_duplicating():
     assert len(knowledge._chunks) == 1
     assert knowledge.search("қолдау қызметтері", "kk")
     assert not knowledge.search("бірінші", "kk")
+
+
+def test_restart_and_replacement(tmp_path):
+    path = tmp_path / "restart.sqlite3"
+    store = KnowledgeBase(path)
+    store.add_documents([make_document()])
+    replacement = make_document(text="Көмек орталығы туралы синтетикалық материал.")
+    store.add_documents([replacement])
+    reopened = KnowledgeBase(path)
+    assert reopened.list_documents() == [replacement]
+    assert reopened.search("КӨМЕК", "kk")
+    assert not reopened.search("Қорғаныс", "kk")
+    assert not reopened.search("Көмек", "ru")
+
+
+def test_api_reloads_citations(monkeypatch, tmp_path):
+    from app import main
+
+    monkeypatch.delitem(app.dependency_overrides, get_knowledge_base)
+    monkeypatch.setenv("AI_EL_DB_PATH", str(tmp_path / "api.sqlite3"))
+    monkeypatch.setattr(main, "_database", None)
+    doc = make_document().model_dump(mode="json")
+    assert client.post("/api/v1/ingest", json={"documents": [doc]}).status_code == 200
+    main._database = None
+    assert client.get("/api/v1/sources").json()["count"] == 1
+    body = client.post("/api/v1/chat", json={"language": "kk", "question": "Қорғаныс"}).json()
+    assert body["language"] == "kk" and "Қорғаныс" in body["answer"]
+    assert body["citations"][0]["url"] == doc["url"]
+
+
+def test_ingestion_access(monkeypatch, isolated_store):
+    data = {"documents": [make_document().model_dump(mode="json")]}
+    with TestClient(app) as anonymous:
+        assert anonymous.post("/api/v1/ingest", json=data).status_code == 401
+        anonymous.headers["X-Ingest-Key"] = secrets.token_hex(16)
+        assert anonymous.post("/api/v1/ingest", json=data).status_code == 401
+    monkeypatch.delenv("AI_EL_INGEST_KEY")
+    assert client.post("/api/v1/ingest", json=data).status_code == 503
+    assert isolated_store.document_count == 0
+
+
+def test_invalid_batch_is_atomic(isolated_store):
+    doc = make_document().model_dump(mode="json")
+    invalid = dict(doc, id="empty", text="!" * 40)
+    response = client.post("/api/v1/ingest", json={"documents": [doc, invalid]})
+    assert response.status_code == 422
+    assert isolated_store.document_count == 0
+
+
+def test_failed_write(monkeypatch, isolated_store):
+    def fail(*args):
+        raise sqlite3.OperationalError("internal diagnostic")
+
+    monkeypatch.setattr(sqlite3, "connect", fail)
+    doc = make_document().model_dump(mode="json")
+    response = client.post("/api/v1/ingest", json={"documents": [doc]})
+    assert response.status_code == 503
+    assert "internal diagnostic" not in response.text
+    assert isolated_store.document_count == 0
+
+
+@pytest.mark.parametrize("separator", ["", " ", ". "])
+def test_chunk_coverage(separator):
+    from app.knowledge import CHUNK_OVERLAP, _split_long_paragraph
+
+    text = separator.join(f"слово{i}" for i in range(1200))
+    chunks = _split_long_paragraph(text)
+    assert all(0 < len(c) <= CHUNK_SIZE for c in chunks)
+    assert chunks[0] + "".join(c[CHUNK_OVERLAP:] for c in chunks[1:]) == text
+
+
+def test_weak_match_abstains_and_duplicate_excerpts_collapse(isolated_store):
+    isolated_store.add_documents([make_document(text="Қорғаныс туралы сынақ мәтіні.\n\n" * 2)])
+    assert len(isolated_store.search("Қорғаныс", "kk")) == 1
+    for question in ("қайда және қалай", "сынақ ғарыш кемесі"):
+        body = client.post("/api/v1/chat", json={"language": "kk", "question": question}).json()
+        assert body["abstained"] and not body["citations"]

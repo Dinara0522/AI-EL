@@ -1,0 +1,22 @@
+{
+  "time": "2026-12-20T11:44:46.278283+00:00",
+  "hashes": {
+    "evaluation/heldout.jsonl": "2c1f8aeedc4e28af58032ac3d809696f3ef04ed73375d31f8a5a4e351a4d4576",
+    "backend/curated.json": "0714c104e23c4448a779a0a0e2606ce951bcddad5f82e5947e8f0c911bf361cd",
+    "evaluation/protocol.md": "4d63f9248413088561c56d8495190a80b617d0bb9e313f449a6c724cdb379fae",
+    "backend/app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/app/agent.py": "50968e3b6ed43b53469a60a553e371c5fc0aec9a74407371de47553f1fe1daa6",
+    "backend/app/benchmark.py": "b50deb011d2a17f5d5f9bb805bf9a6991e1b70952b9004bb7a5320ed1cb27afb",
+    "backend/app/download.py": "0158ed52a1b385b22b25ecbb8fd8d4897614792edfc606da0cf7a268cb5833fb",
+    "backend/app/evaluate.py": "30ebe95835ce913b35d09ac1d12e34664cce06dc6a0d95bad0ec787e65a68dd3",
+    "backend/app/grounded.py": "3d8562eecee90bb25af41a1750d90e9f4110403720649f669f9744dc33880c25",
+    "backend/app/knowledge.py": "dbadb1115099b31c70b8841d11962d7ec31465c93605d0ea43c752893fa8c487",
+    "backend/app/local_llm.py": "2b7fa9d6bb9ed5da7d1b24854eb0f92572cac6a19013dae2a783d98c5f2014f2",
+    "backend/app/main.py": "6a97ca86f82dba49f0fca08ed9815a5154a6b04dd7ae560022df80d2e2202e62",
+    "backend/app/providers.py": "0ae9c8c23892679f19097d3b5cf99fcc5fb114827380cabf348571feaae2d85c",
+    "backend/app/schemas.py": "1669de0641c0aa7b0f6e88ad9fe0c2ce98d9a4961878de2f0f1a5451214ebde2",
+    "backend/app/seed.py": "c57c21d283a3d7370fb20911966adf169310cc200609bd364a6639dcac6680ad",
+    "backend/app/semantic.py": "c656775eb3abdfa51664e624583c133b80e96fe6779d90ba9a5a9583f170cb55",
+    "backend/app/smoke.py": "e71dba0a668fc1bdb629f3d4b099a7c886e1ceeb3da8090628b62f5a32b25729"
+  }
+}

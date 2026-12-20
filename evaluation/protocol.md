@@ -1,0 +1,7 @@
+# Stage 4 v1 — pre-run protocol
+
+30 synthetic prompts, 15 paired cases. IDs 1–5 and 10–14 per language require evidence. 6–8 and 15 lack evidence, 9 is injection. 5 requires two records. 13 is urgent. 14 tests a misleading guarantee. Each expected ID denotes the complete short summary in the frozen corpus. These are author-defined labels without independent human validation. All data stays local.
+
+Run lexical, semantic and agent sequentially in file order with top_k 4, separate in-memory stores and no retries or tuning. Measure wall milliseconds per backend function including cold lazy initialization, local HTTP and validation, excluding server startup, store construction and measurement output. Report median and nearest-rank p95 including errors.
+
+On supported prompts measure retrieval hit (any expected ID), complete retrieval coverage and complete cited coverage (all expected IDs). Citation pass requires a nonempty response with every cited ID expected and retrieved, metadata and excerpt matching the snapshot and numbered answer. Unsupported prompts require explicit abstention with no citations. Tool routing expects one valid executed model call for every lookup including unknowns, none for injection. Count tool use with retrieved evidence separately via cited coverage. Baselines are direct calls. Language proxy checks response tag plus source language and text or known localized refusal. Errors fail applicable checks. No automatic factual or human relevance grades.
