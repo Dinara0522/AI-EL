@@ -1,97 +1,78 @@
-# AI-EL - Project Plan
+# AI-EL Project Plan and Actual Scope
 
-## 1. Project Overview
+**Course:** CSS4007 Artificial Intelligence  
+**Team:** Dinara Bergen and Symbat Toregaliyeva  
+**Status:** Updated to reflect the implementation documented on 21 December 2026.
 
-**Project name:** AI-EL  
-**Full name:** AI-Powered Women's Safety & Emergency Support Platform  
-**Target region:** Kazakhstan
+## 1. Project overview
 
-AI-EL is a bilingual mobile safety platform designed to help women access emergency support, safety information, trusted contacts, and AI-powered assistance.
+AI-EL is a bilingual academic mobile prototype for selected women's safety and support information in Kazakhstan. It supports Kazakh and Russian and combines a Flutter client with a Python FastAPI backend.
 
-## 2. Problem and Target Users
+The system is informational. It does not provide emergency dispatch, automatic calls, or automatic messages.
 
-Women experiencing unsafe situations may need quick access to emergency contacts, reliable legal information, support services, and a secure way to organize important evidence.
+## 2. Implemented project scope
 
-**Target users:** Women in Kazakhstan who need safety information, emergency support, or access to assistance resources.
+The current repository documents:
+- Flutter mobile application.
+- FastAPI backend and REST endpoints.
+- Curated bilingual public information summaries.
+- Lexical retrieval baseline.
+- Optional multilingual E5 semantic retrieval.
+- Local Qwen3 0.6B agent workflow.
+- Constrained official-knowledge search tool.
+- Evidence and citation validation with abstention.
+- Urgent-information path based on bilingual danger phrase rules.
+- SOS and trusted-contact interface flows.
+- Automated backend and Flutter tests.
 
-## 3. Core AI Features
+See the root README, backend notes, evaluation artifacts, and mobile application source for implementation details.
 
-- AI assistant for safety-related and legal information.
-- Retrieval-Augmented Generation (RAG) using official Kazakhstan sources.
-- AI agent with tools for searching laws and support resources.
-- OCR and AI-based document information extraction.
+## 3. Actual technology choices
 
-## 4. Technology Stack (Planned)
+| Area | Current implementation |
+|---|---|
+| Mobile | Flutter / Dart |
+| Backend | Python / FastAPI |
+| Knowledge persistence | SQLite |
+| Default retrieval | Lexical |
+| Semantic retrieval | Multilingual E5, local ONNX inference |
+| Agent model | Local Qwen3 0.6B through llama.cpp/OpenAI-compatible server |
+| API and validation | FastAPI and Pydantic |
+| Version control | GitHub |
 
-- Mobile application: Flutter
-- Backend: Python and FastAPI
-- Database: PostgreSQL
-- Vector search: pgvector
-- AI: LLM API and embeddings
-- Document processing: OCR
-- Version control: GitHub
+The original proposal listed PostgreSQL, pgvector, hosted LLM APIs, OCR, and evidence-timeline ideas as possible or planned technologies. They are not part of the current verified scope and must not be described as implemented.
 
-The final technology choices may be adjusted during development and documented in DECISIONS.md.
+## 4. Team responsibilities
 
-## 5. MVP Scope
+**Dinara Bergen**
+- AI/backend architecture and initial backend implementation.
+- Retrieval, chunking, and knowledge-base handling.
+- Agent tool workflow and evidence validation.
+- AI evaluation design, datasets, rubric, and automatic comparisons.
+- Technical decision log and evaluation documentation.
 
-The first working version is planned to include:
+**Symbat Toregaliyeva**
+- Flutter mobile application and UI.
+- Localization and navigation.
+- SOS and trusted-contact interface flows.
+- Backend/mobile integration.
+- Mobile verification and setup documentation.
 
-1. Calculator-style entry interface with PIN access.
-2. Russian and Kazakh language support.
-3. SOS flow and trusted contacts.
-4. Location sharing with user permission.
-5. AI assistant with source-grounded answers.
-6. RAG over selected official information sources.
-7. Basic AI agent tool usage.
-8. Initial AI evaluation dataset and tests.
+**Both**
+- Scope decisions, integration checks, safety review, final documentation, and presentation.
 
-## 6. Stretch Goals
+Review this summary together before final submission. Adjust it to match the work actually performed by each person.
 
-- Advanced document analysis using OCR and VLM.
-- Safety plan generation.
-- Evidence timeline.
-- Expanded support-resource directory.
+## 5. Evaluation
 
-## 7. AI Evaluation
+Stage 4 and Stage 5 use separate synthetic datasets and must be reported separately. Stage 5 includes 28 prompts, with 18 supported-evidence cases and 10 expected-refusal cases. Full metrics are in [evaluation/stage5/comparison.md](evaluation/stage5/comparison.md).
 
-The AI assistant will be evaluated using a prepared test set of questions in Kazakh and Russian.
+Human scoring using two independent raters is pending. Do not claim human accuracy or consensus until the worksheet is complete.
 
-Evaluation criteria:
-- Answer relevance.
-- Factual correctness.
-- Retrieval quality.
-- Citation correctness.
-- Tool selection accuracy.
+## 6. Remaining work
 
-The team will report measured results rather than assumed performance.
-
-## 8. Data and External Resources
-
-Planned sources:
-- Official Kazakhstan government resources: https://www.gov.kz/
-- Kazakhstan legal information system: https://adilet.zan.kz/
-
-External APIs and access requirements will be verified before integration.
-
-No real users' sensitive personal data will be used in the evaluation dataset.
-
-## 9. Team Responsibilities
-
-**Dinara:** AI architecture, backend, RAG, embeddings, agent tools, and AI evaluation.
-
-**Symbat:** Mobile application, UI, PIN interface, SOS flow, GPS integration, and document-processing interface.
-
-**Both:** Integration, testing, security, documentation, and final presentation.
-
-## 10. Development Timeline
-
-- Week 1: Project setup, architecture, and interface foundation.
-- Week 2: SOS, trusted contacts, and location features.
-- Week 3: AI assistant and RAG implementation.
-- Week 4: Agent tools, document processing, and evaluation.
-- Week 5: Testing, improvements, documentation, and final demonstration.
-
-## 11. Development Approach
-
-The team will use an agentic coding tool to plan, write, run, and debug code directly in the GitHub repository. Important development sessions and decisions will be documented.
+- Complete two-rater human evaluation.
+- Update the report with human results after scoring.
+- Record final demo evidence and final tested commit.
+- Review official source freshness and legal wording.
+- Confirm the final submission branch and repository URL.
