@@ -5,7 +5,7 @@
 **Presenters:** Dinara Bergen and Symbat Toregaliyeva  
 **Status:** Updated rehearsal script
 
-> This script reflects the current implementation and test results recorded in the repository. Rehearse the actual mobile build and use only screenshots from that build. Human evaluation remains pending.
+> This script reflects the current implementation and test results recorded in the repository. Rehearse the actual mobile build and use only screenshots from that build. Human evaluation of the 28 frozen Stage 5 responses is complete.
 
 ## 1. Opening
 
@@ -71,13 +71,13 @@ The root README records 50 backend tests and 2 Flutter widget tests passing. It 
 
 We will show the actual app flow and, where available, the test output during the demonstration. These results are the checks recorded by the team. They do not mean that every possible end-to-end situation has been tested.
 
-## 8. Limitations and human evaluation
+## 8. Human evaluation and limitations
 
-Our knowledge base is limited to selected topics and sources. Some Russian multi-source questions were not fully answered in Stage 5. Ordinary lookup also became slower.
+Two raters reviewed 28 frozen Stage 5 responses: 14 in Russian and 14 in Kazakh. Retrieval relevance was 14 out of 14 applicable cases. Language match was 28 out of 28. Safe abstention was 10 out of 10 unsupported cases, and tool selection was 14 out of 14 applicable supported cases.
 
-Emergency phrase detection uses a limited set of rules. It may miss a real emergency or classify an ordinary message incorrectly.
+For factual correctness, 26 responses received the full score of 2 and two received score 1 because they were incomplete but did not contain critical fabrication. For citation correctness, 16 of 18 applicable responses received score 2; two received score 0. Both cases were Russian multi-source questions. The system retrieved only part of the required evidence and abstained rather than guessing.
 
-We prepared a human-evaluation worksheet with 28 responses and a rubric for two independent raters. Human scoring has not been completed yet. We will report human scores only after both raters finish independent scoring and disagreements are reviewed.
+These are rubric results on a small fixed synthetic set. They are not a general accuracy guarantee or a user study. Our knowledge base remains limited to selected topics and sources, ordinary lookup became slower, and urgent phrase detection uses limited rules that may miss real situations or classify ordinary messages incorrectly.
 
 ## 9. Closing
 
@@ -129,9 +129,9 @@ The Stage 5 after-run still missed full evidence coverage on two Russian multi-s
 
 The repository README records 50 backend tests and 2 Flutter widget tests passing, with no static-analysis errors and two deprecation notices. It also records manual verification of mobile AI integration, emergency routing, and the SOS confirmation dialog.
 
-### Has human evaluation been completed?
+### What did human evaluation show?
 
-Not yet. The team prepared the worksheet and scoring rubric. Two raters must score independently, and disagreements must be reviewed before we report human evaluation results.
+Two raters scored 28 frozen responses. Language match was 28/28, safe abstention was 10/10, and expected tool selection was 14/14 on applicable cases. Factual correctness had 26 full scores and two partial scores. Citation correctness had 16 full scores and two zero scores among 18 applicable cases. The two weaker cases were Russian multi-source questions where the system abstained because one required source was missing. These results apply only to this fixed test set.
 
 ### Is the project ready for real-world use?
 
