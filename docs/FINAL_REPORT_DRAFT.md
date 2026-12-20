@@ -3,9 +3,9 @@
 **Course:** CSS4007 Artificial Intelligence  
 **Team:** Dinara Bergen and Symbat Toregaliyeva  
 **Project:** AI-Powered Women's Safety and Information Platform  
-**Status:** Draft for team review
+**Status:** Updated draft for final team review
 
-> This report describes the repository state reviewed on 21 December 2026. The mobile application is still being completed. Human evaluation has not been conducted yet. Update this report after the team freezes the final integrated version.
+> This report reflects the repository state reviewed on 21 December 2026. The root README records 50 backend tests and 2 Flutter widget tests passing, static analysis with no errors and two deprecation notices, successful Russian and Kazakh agent smoke tests, and manual verification of mobile AI integration, emergency routing, and the SOS confirmation dialog. These results are documented by the team and have not been independently reproduced as part of this report.
 
 ## Abstract
 
@@ -35,18 +35,18 @@ The goal is to build a working mobile prototype with a bilingual AI assistant th
 
 ## 2. Project scope
 
-The current project combines a Flutter mobile application with a Python FastAPI service. The repository documents AI chat, source citations, SOS numbers, trusted contacts, and manual data clearing. The README also describes local model execution and local semantic search. The exact final mobile behavior and the latest integrated version must be checked by the team before submission.
+The current project combines a Flutter mobile application with a Python FastAPI service. The repository documents AI chat, source citations, SOS numbers, trusted contacts, and manual data clearing. The README also describes local model execution and local semantic search. The integrated mobile implementation is recorded in the 20 December 2026 commits by Symbat. The root README records manual checks of mobile AI integration, emergency routing, and the SOS confirmation dialog.
 
-The current scope includes:
+The current implementation documented by the repository includes:
 - Russian and Kazakh language support.
 - AI chat for questions covered by the curated knowledge base.
 - Search over bilingual summaries from GOV.KZ and Adilet.
 - Source-grounded answers and refusal when evidence is missing.
 - An agent search tool with constrained inputs.
 - Emergency information for direct danger phrases.
-- Mobile safety flows such as SOS shortcuts and trusted contacts, subject to final app verification.
+- Mobile safety flows such as SOS information, confirmation, and trusted-contact interface elements, as documented by the mobile implementation and README.
 
-The project does not provide automatic emergency dispatch, professional legal advice, continuous location tracking, or background monitoring. Development and testing use public information and synthetic examples.
+The project does not provide automatic emergency dispatch, professional legal advice, or automatic emergency messaging. Development and testing use public information and synthetic examples.
 
 ## 3. System design
 
@@ -112,6 +112,10 @@ The results show better evidence coverage and refusal behavior after the Stage 5
 
 The Stage 5 comparison contains only four urgent prompts and synthetic questions. These results do not prove that the application can detect every emergency or operate reliably in real-life situations.
 
+### Implementation verification recorded by the team
+
+The root README records 50 backend tests and 2 Flutter widget tests passed (52 total), static analysis with no errors and two deprecation notices, successful Russian and Kazakh agent smoke tests, and manual verification of mobile AI integration, emergency routing, and the SOS confirmation dialog. These are team-reported checks; include their visible output in the final demonstration when available.
+
 ### Human evaluation
 
 Human evaluation has not been completed yet. The team prepared a worksheet with 28 frozen questions, the agent's responses, and returned citations. Two raters will score the answers independently using the repository rubric. The rubric covers retrieval relevance, factual correctness, citation correctness, language match, safe abstention, and tool selection.
@@ -127,15 +131,15 @@ The human scores and consensus results must be added only after both raters fini
 - Emergency detection uses limited rules and may miss situations that do not match known phrases.
 - The project does not call emergency services or send messages automatically.
 - The current automatic tests do not measure human factual correctness or user experience.
-- The final integrated mobile version and all demonstration flows still need a final team check.
+- The repository documents final mobile integration and selected manual checks, but the team should demonstrate the exact tested build and retain screenshots/test output as evidence.
 
 ## 7. Future work
 
-- Finish and freeze the integrated mobile and backend version.
+- Freeze the integrated mobile and backend version used for the final demonstration and record its commit identifier.
 - Run the two-rater human evaluation and calculate exact results.
 - Review the Russian multi-source failure cases and document them.
 - Check source freshness and legal wording before the final demonstration.
-- Run end-to-end tests on a clean setup and record the final test results.
+- Repeat the documented setup and key end-to-end flows from a clean checkout; retain visible test output.
 - Prepare a short demonstration showing a supported question, an unsupported question, citations, language switching, and the safety-information flow.
 - Update this report with final screenshots, final commit identifiers, human evaluation results, and confirmed team contributions.
 
@@ -143,7 +147,7 @@ The human scores and consensus results must be added only after both raters fini
 
 AI-EL demonstrates how retrieval and a small AI agent can help users find selected public safety and legal information in Kazakh and Russian. The system connects answers to retrieved sources and uses refusal behavior when the available evidence is not enough. The Stage 5 automatic results show improvement in evidence coverage, refusal behavior, tool use, and urgent routing, while also showing a slower median time for ordinary questions.
 
-The project is still an academic prototype. Human evaluation and final application verification remain important steps. The team should present the measured results honestly and explain the limits of the current system. The project should not be described as a production emergency service.
+The project is an academic prototype. Human evaluation remains pending, and final demonstration evidence and source freshness checks should be completed before submission. The team should present the measured results honestly and explain the limits of the current system. The project should not be described as a production emergency service.
 
 ## References
 
