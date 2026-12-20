@@ -43,6 +43,9 @@ TOPICS = {
 def required_sources(text, language):
     """Return allowed record IDs, or an empty set for an unknown intent."""
     keys = set()
+    if re.search(r"(?:домашн|бытов)\w*\s+насили|тұрмыстық\s+зорлық", text):
+        if re.search(r"куда|обрат|помощ|звон|қайда|жүгін|көмек|қоңырау", text):
+            keys.add("help")
     if re.search(r"данн|дерек|мәлімет", text):
         keys.update(k for k in ("edit", "block") if re.search(TOPICS[k], text))
         if not keys or re.search(TOPICS["access"], text):
