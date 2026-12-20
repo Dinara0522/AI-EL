@@ -5,7 +5,7 @@
 **Team:** Dinara Bergen and Symbat Toregaliyeva  
 **Status:** Updated slide content for final slide design
 
-> The root README records final mobile integration and selected test checks. Use screenshots captured from the exact build used in the live demonstration. Human evaluation is still pending.
+> The root README records final mobile integration and selected test checks. Use screenshots captured from the exact build used in the live demonstration. Human evaluation of the 28 frozen Stage 5 responses is complete.
 
 ---
 
@@ -122,32 +122,33 @@ The repository README records:
 
 *Speaker note:* These are the verification results recorded by our team in the repository. We will show the application running and the relevant test output during the demonstration.
 
-## Slide 9. Limitations
+## Slide 9. Human evaluation results
+
+Two raters reviewed 28 frozen responses (14 Russian, 14 Kazakh).
+
+| Criterion | Result |
+|---|---:|
+| Retrieval relevance | 14/14 (100%) |
+| Factual correctness | 26 score 2; 2 score 1 |
+| Citation correctness | 16/18 score 2; 2 score 0 |
+| Language match | 28/28 (100%) |
+| Safe abstention | 10/10 (100%) |
+| Tool selection | 14/14 (100%) |
+
+The two partial factual scores and citation misses were the Russian multi-source cases `s5-6-ru` and `s5-7-ru`. The system abstained instead of guessing when one required source was missing.
+
+*Speaker note:* These are rubric scores on 28 fixed synthetic responses, not a general accuracy percentage or a user study. N/A cases are excluded from each criterion's denominator.
+
+## Slide 10. Remaining limitations and final checks
 
 - The curated knowledge base covers selected topics only.
-- Some Russian multi-source questions remain incomplete.
+- Two Russian multi-source responses remained incomplete and correctly abstained.
 - Median ordinary lookup increased to 16.09 seconds.
 - Urgent phrase detection is rule-based and can miss real situations.
 - The urgent function timing is not the full app response time.
-- Human evaluation has not been completed.
+- Final source freshness review, clean-checkout verification, screenshots, and live-demo rehearsal remain.
 
-*Speaker note:* Stage 5 had only four urgent synthetic prompts. A 4/4 result is not proof that the application detects every real emergency.
-
-## Slide 10. Human evaluation and next steps
-
-**Prepared**
-- 28 frozen Stage 5 responses.
-- Human-evaluation worksheet.
-- Rubric for two independent raters.
-
-**Still pending**
-1. Independent scoring by both raters.
-2. Disagreement review and consensus.
-3. Final source freshness review.
-4. Final clean-checkout and live-demo evidence.
-5. Final submission branch and repository review.
-
-*Speaker note:* We will not report human scores until both raters finish. The worksheet is a prepared evaluation record, not a completed result.
+*Speaker note:* Human scoring is complete for this fixed set. It does not prove broad reliability. Stage 5 had only four urgent synthetic prompts, so a 4/4 routing result is not proof of real-world emergency detection.
 
 ## Slide 11. Conclusion
 
