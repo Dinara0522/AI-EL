@@ -14,13 +14,12 @@
 - [x] Stage 4 and Stage 5 automatic evaluation artifacts are stored in `evaluation/`.
 - [x] Stage 5 comparison and independent-rater rubric are stored.
 - [x] Human-evaluation worksheet link is documented.
+- [x] Two-rater human evaluation completed for all 28 frozen Stage 5 responses.
+- [x] Consensus scores and criterion-specific denominators reviewed; results added to evaluation documentation.
 
 ## Dinara's documentation and AI/evaluation tasks
 
 - [ ] Review the updated report with Symbat and confirm that the team contribution summary is accurate.
-- [ ] Complete human evaluation with two independent raters using the prepared worksheet and rubric.
-- [ ] Review disagreements and calculate exact scores and agreement/consensus only after both raters finish.
-- [ ] Add the final evaluation summary to the report and evaluation README.
 - [ ] Review Stage 5 latency regression and document a profiling explanation only if measured.
 - [ ] Keep Stage 5 Russian multi-source failures visible in the limitations section.
 - [ ] Review GOV.KZ and Adilet links and legal wording before the defense.
@@ -44,7 +43,7 @@
 - Do not describe the prototype as a production emergency service.
 - Do not claim that the app calls emergency services or sends messages automatically.
 - Do not describe automated Stage 5 checks as human factual accuracy.
-- Do not claim that human evaluation is complete until two raters finish.
+- Report human-evaluation results only for the fixed 28-response set and retain the small-sample limitation.
 - Do not hide the Stage 5 ordinary lookup latency regression.
 - Do not claim that every safety or mobile flow works unless it is shown in the final tested build.
 - Keep Stage 4 and Stage 5 metrics separate because their datasets and denominators differ.
