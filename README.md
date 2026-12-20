@@ -123,11 +123,18 @@ See `/docs` for request schemas. Ingestion is disabled until the server has an `
 ## Project documentation
 
 - [Final project roadmap](FINAL_PROJECT_ROADMAP.md)
+- [Project documentation index](docs/README.md)
+- [Final report](docs/FINAL_REPORT_DRAFT.md)
+- [Presentation outline](docs/PRESENTATION.md)
+- [Defense script and Q&A](docs/DEFENSE_SCRIPT.md)
+- [Final submission checklist](docs/FINAL_SUBMISSION_CHECKLIST.md)
 - [Project proposal](docs/PROPOSAL.md)
-- [Development plan](PLAN.md)
+- [Actual project plan](PLAN.md)
 - [Architecture decisions](DECISIONS.md)
+- [Agentic development reflection](REFLECTION.md)
 - [Backend notes](backend/README.md)
-- [Evaluation plan](evaluation/README.md)
+- [Evaluation overview](evaluation/README.md)
+- [Human evaluation rubric](evaluation/RUBRIC.md)
 - [Tests plan](tests/README.md)
 
 ## Team
