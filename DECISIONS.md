@@ -133,3 +133,17 @@ Require a single native tool call on ordinary agent lookups and keep argument va
 ## Decision 18 — Paired regression measurement
 
 Preserve the original Stage 4 snapshot and results in a verified archive. Compare the two agents on new paired synthetic prompts, with a fresh local server per version. Distinguish successful model tool execution from direct urgent routing and refusals. Keep the original Stage 4 metrics separate since the cases and scoring denominators differ.
+
+
+## Decision 19 — Final integrated implementation status (2026-12-20)
+
+**Decision:** Keep the current application scope centered on Flutter, FastAPI, SQLite, a lexical retrieval baseline, optional local multilingual E5 semantic retrieval, and a local Qwen3 0.6B agent workflow.
+
+**Reason:** The final mobile integration commits and root README document this stack and selected verification results. The initial plan listed PostgreSQL, pgvector, hosted model APIs, and OCR as possibilities, but they are not the current implementation described by the repository.
+
+**Verification recorded by the team:** 50 backend tests and 2 Flutter widget tests passed; static analysis reported no errors and two deprecation notices; Russian and Kazakh agent smoke tests passed; mobile AI integration, emergency routing, and SOS confirmation were manually checked.
+
+**Trade-offs and limitations:** Stage 5 improved evidence coverage and refusal checks but increased median ordinary lookup time from 10.46 to 16.09 seconds. Two Russian multi-source prompts still failed complete evidence coverage. The urgent route is informational only and is based on limited phrase rules.
+
+**Status:** Implemented prototype; human evaluation and final submission review remain pending.
+
