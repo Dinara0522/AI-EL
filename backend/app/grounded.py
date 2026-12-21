@@ -44,18 +44,33 @@ def verified(rows, language):
 
 # Narrow, deterministic navigation route; never presented as LLM generation.
 GENERAL_HELP = re.compile(
-    r"(?:куда (?:обратиться|звонить) (?:при (?:домашнем|бытовом) насилии|в случае (?:домашнего|бытового) насилия)(?: в казахстане)?|"
+    r"(?:куда (?:обратиться|обращаться|звонить) (?:при (?:домашнем|бытовом) насилии|в случае (?:домашнего|бытового) насилия)(?: в казахстане)?|"
     r"(?:қазақстанда )?тұрмыстық зорлық[- ]зомбылық (?:кезінде|болған жағдайда) қайда (?:хабарласуға болады|жүгіну керек|жүгінуге болады))\??"
 )
 
 
+POLICE_NUMBER = re.compile(
+    r"(?:какой номер (?:телефона )?полиции(?: в казахстане)?|"
+    r"(?:қазақстанда )?полицияның (?:телефон )?нөмірі қандай)\??"
+)
+
+
 def general_help(payload, store):
-    if not GENERAL_HELP.fullmatch(normalize(payload.question)) or store is None or payload.top_k < 2:
+    text = normalize(payload.question)
+    if store is None or outside_scope(text):
         return None
-    required = {f"{key}-{payload.language}" for key in ("help", "urgent")}
+    if GENERAL_HELP.fullmatch(text):
+        keys = ("help", "urgent")
+    elif POLICE_NUMBER.fullmatch(text):
+        keys = ("urgent",)
+    else:
+        return None
+    if payload.top_k < len(keys):
+        return None
+    required = {f"{key}-{payload.language}" for key in keys}
     indexed = {d.id: d for d in store.list_documents()}
     docs = [d for d in curated() if d.id in required and indexed.get(d.id) == d]
-    if len(docs) != 2:
+    if len(docs) != len(required):
         return None
     citations = [Citation(**d.model_dump(mode="json"), document_id=d.id, excerpt=d.text) for d in docs]
     log.info("route=verified_navigation verified=%d", len(docs))

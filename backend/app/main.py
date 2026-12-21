@@ -8,7 +8,7 @@ from fastapi import Depends, FastAPI, HTTPException, Security, Request
 from fastapi.security import APIKeyHeader
 from .agent import search_official_knowledge
 from .knowledge import KnowledgeBase
-from .grounded import AgentRequest, run_agent, verified
+from .grounded import AgentRequest, run_agent, verified, general_help
 from .local_llm import LocalLLM
 from .safety import DANGER, emergency, normalize, outside_scope, required_sources, enough_context
 from .schemas import ChatRequest, ChatResponse, Citation, IngestRequest
@@ -100,6 +100,9 @@ def chat(payload: ChatRequest, knowledge_base: KnowledgeBase = Depends(get_knowl
     immediate = emergency(payload)
     if immediate:
         return immediate
+    navigation = general_help(payload, knowledge_base)
+    if navigation:
+        return navigation
     text = normalize(payload.question)
     results = [] if outside_scope(text) else retrieve(knowledge_base, payload)
     supported = [r for r in results if r["score"] >= MIN_RETRIEVAL_SCORE]
