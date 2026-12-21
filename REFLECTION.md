@@ -47,10 +47,24 @@ Another important lesson was how to interpret evaluation results responsibly. We
 
 The project strengthened our ability to learn unfamiliar technical systems, investigate failures, coordinate work across mobile and backend components, and explain what our evidence supports. We did not begin as specialists in mobile engineering or local language-model deployment; we developed these skills while building and testing the prototype. Our main achievement was not only assembling the application, but understanding its boundaries, measuring its behavior, and documenting the remaining limitations.
 
-## 7. Individual reflection to complete
+## 7. Individual reflections
 
-**Dinara:** add a short paragraph describing which AI/backend/evaluation tasks you personally completed, one problem you encountered, how you checked the result, and what you learned.
+### Dinara Bergen — AI, backend, and evaluation
 
-**Symbat:** add a short paragraph describing which mobile/UI/integration tasks you personally completed, one problem you encountered, how you checked the result, and what you learned.
+My main area of responsibility was the AI and backend side of AI-EL. I worked on the backend structure and retrieval workflow, the curated knowledge-base handling, the agent tool workflow, and the evidence checks that help keep answers connected to the available sources. I also worked on the evaluation process: preparing and organizing test questions, comparing system behavior across evaluation stages, reviewing failures, and documenting what the metrics actually show.
 
-Do not submit this reflection unchanged until both students have added their own honest experience.
+One of the most challenging parts was getting the local AI environment to work as a complete system. The backend, local model server, model files, dependencies, and mobile client each had their own configuration requirements. I learned that a service starting successfully does not prove that the complete AI workflow is functioning. I had to understand the roles of the separate components, check their configuration, and use targeted tests and evaluation outputs to locate problems. Another important challenge was making the agent handle unsupported questions safely and provide evidence for its answers. The evaluation showed that retrieval and citation quality need to be checked separately, and that an assistant should abstain rather than fill gaps with unsupported information.
+
+Coming from a Mathematics and Statistics major, I was more familiar with analytical reasoning and interpreting results than with deploying a local language model or integrating a multi-component software system. This project pushed me to learn those engineering concepts in practice. I became more careful about experimental design, denominators, comparisons, and the difference between an automated check and a human judgment. I learned not to report only the best results: the remaining Russian multi-source failures and the increase in ordinary lookup time are also important findings.
+
+### Symbat Toregaliyeva — mobile application and integration
+
+My main area of responsibility was the Flutter mobile application and its integration with the backend. I worked on the user-facing application structure, navigation and bilingual interface, and the safety-related screens and flows, including emergency information, the SOS confirmation interface, and trusted-contact functionality. I also worked on connecting the mobile application to the backend so that the user interface could communicate with the AI service.
+
+A major challenge was running and checking the complete application rather than looking at the mobile interface in isolation. The Flutter application, backend API, and local AI service had to be running with compatible settings, and the mobile client had to reach the backend through the correct address for the development environment. This made debugging more complicated: an issue visible in the app could come from the mobile code, backend availability, network configuration, or the local model service. I learned to check the components separately and then verify the integrated flow. The project records manual checks of mobile AI integration, emergency routing, and the SOS confirmation dialog, alongside Flutter widget tests.
+
+As a Mathematics and Statistics student, I had to learn practical mobile-development and integration concepts that were outside my usual coursework. Working through these tasks helped me understand how interface decisions, API behavior, and backend availability affect the user's experience. It also reinforced the importance of communicating safety boundaries clearly: the app presents emergency information and requires an explicit user action; it does not automatically place emergency calls or send messages.
+
+### Shared learning
+
+We both learned that building an AI-enabled application involves much more than connecting a model to a chat screen. It requires understanding the data, retrieval behavior, software integration, failure modes, evaluation criteria, and the limits of the claims made about the system. We used our analytical background to approach unfamiliar technical problems systematically, learned new tools while implementing the project, and improved our ability to explain and evaluate the resulting system. The project was demanding, but it gave us practical experience in applying AI concepts and evidence-based reasoning to a real software prototype.
