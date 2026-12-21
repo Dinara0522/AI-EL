@@ -35,7 +35,19 @@ Before final submission, both team members should confirm the exact test command
 
 We learned that AI-assisted development still needs clear requirements, small changes, reproducible tests, source review, and human judgment. The assistant can speed up routine work, but the team must understand the code, check the evidence, and make the final decisions.
 
-## 6. Individual reflection to complete
+## 6. Shared reflection on the development process
+
+This project required us to move beyond the tools and methods we had already used in our Mathematics and Statistics studies. We were familiar with structured problem solving and working with evidence, but building a mobile application connected to a backend and a local AI model introduced a new set of practical engineering tasks. We had to learn how the application, API, database, retrieval components, model server, and evaluation scripts interacted.
+
+The local setup was one of the most demanding parts of the work. A successful backend start did not automatically mean that the local model or the mobile application was connected correctly. The environment required compatible model files, dependencies, ports, and configuration. The repository also records a Windows-specific ONNX Runtime import issue, which led us to isolate and pin the semantic-search dependencies. This taught us to separate installation problems from application logic and to verify each component independently before testing the integrated flow.
+
+We also learned that improving an AI assistant is not simply a matter of making its answers sound more natural. Our evaluation exposed missing evidence, incomplete citations, incorrect refusals, and urgent-source routing issues. We used these failures to guide further changes and then compared the earlier and updated agent on a new fixed set of questions. The updated agent improved evidence coverage and refusal checks, but ordinary lookup became slower and two Russian multi-source questions still resulted in abstention. We kept those outcomes in the report because a meaningful evaluation must include weaknesses as well as improvements.
+
+Another important lesson was how to interpret evaluation results responsibly. We learned to distinguish retrieval relevance, evidence coverage, citation correctness, factual correctness, language match, safe abstention, and tool selection. We also learned not to combine different test sets or present automated checks as proof of general accuracy. The two-rater review gave us a more structured way to examine the assistant's responses, while also showing that a small synthetic sample cannot establish real-world reliability.
+
+The project strengthened our ability to learn unfamiliar technical systems, investigate failures, coordinate work across mobile and backend components, and explain what our evidence supports. We did not begin as specialists in mobile engineering or local language-model deployment; we developed these skills while building and testing the prototype. Our main achievement was not only assembling the application, but understanding its boundaries, measuring its behavior, and documenting the remaining limitations.
+
+## 7. Individual reflection to complete
 
 **Dinara:** add a short paragraph describing which AI/backend/evaluation tasks you personally completed, one problem you encountered, how you checked the result, and what you learned.
 
