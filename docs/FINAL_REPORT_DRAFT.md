@@ -83,6 +83,20 @@ The curated summaries are based on selected GOV.KZ pages about family support, t
 
 ## 4. Implementation
 
+### Development process and technical challenges
+
+The project was developed through successive implementation and evaluation stages rather than as a single application build. The repository's decision log records the progression from a transparent lexical retrieval baseline and SQLite persistence to optional multilingual semantic retrieval, a separate local-model agent endpoint, constrained tool use, evidence validation, and a rule-based urgent-information path. Each stage introduced a new technical question that had to be addressed before the next capability could be evaluated.
+
+One major challenge was configuring a fully local AI environment. The semantic retrieval path required a separate set of dependencies and model files, while the agent workflow required a compatible local model server, correct ports, environment variables, and a working connection between the backend and model. The project documentation records a Windows-specific ONNX Runtime import problem; semantic dependencies were therefore isolated and pinned separately. This made setup and reproducibility more demanding than running a basic API alone.
+
+A second challenge was connecting different parts of the system. The mobile application, backend API, local model server, retrieval layer, and curated database had to use compatible request formats and runtime settings. The team had to distinguish between a backend endpoint working in isolation and the complete mobile-to-backend flow working in the integrated application. The repository records subsequent mobile integration and manual checks of AI integration, emergency routing, and the SOS confirmation dialog.
+
+A third challenge was making the assistant conservative enough for a sensitive information domain. Early evaluation exposed cases where retrieval missed required material, citations were incomplete, unsupported questions were not consistently declined, or an urgent source was not prioritized. The team responded by documenting failure categories, tightening tool-call and evidence checks, separating urgent routing from ordinary model generation, and running a new paired Stage 5 comparison. The updated system improved several measured checks, but the two Russian multi-source failures and slower ordinary lookup time were retained in the report rather than hidden.
+
+Evaluation was also a learning challenge. The team had to define what each metric actually measured, distinguish retrieval from answer citation, keep Stage 4 and Stage 5 denominators separate, and avoid treating automated source checks as proof of factual accuracy. The human-review rubric added a separate assessment of factual correctness, citation quality, language match, safe abstention, and tool selection. This work required careful interpretation of counts and limitations, not just running a script.
+
+As Mathematics and Statistics students, we approached the project by applying skills in structured problem solving, measurement, comparison, and interpretation while learning unfamiliar software engineering and AI tools. The work required us to understand how an API, retrieval system, local language model, mobile client, and evaluation protocol fit together. We did not treat a successful run as sufficient evidence by itself: we used test artifacts, failure cases, source checks, and documented limitations to decide what the results did and did not support. The project therefore involved both implementation and learning how to verify an AI system responsibly.
+
 ### AI and retrieval
 
 The system retrieves from a small, reviewed collection rather than relying only on a language model's general knowledge. Lexical retrieval is the default baseline. Optional multilingual E5 semantic retrieval is available locally. The separate agent endpoint uses Qwen3 0.6B through a local OpenAI-compatible llama.cpp server and invokes a constrained search tool for ordinary lookups.
